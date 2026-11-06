@@ -9,8 +9,9 @@
 
 <div class="mx-auto grid max-w-gallery gap-f34 md:grid-cols-2 md:gap-f21">
   {#each pair as place (place.title)}
-    <article>
+    <article class="reveal">
       <enhanced:img
+        loading="lazy"
         src={place.image}
         alt={place.alt}
         sizes="(min-width: 48rem) 45vw, 100vw"
@@ -24,8 +25,9 @@
 
 <div class="mx-auto mt-f55 flex max-w-gallery flex-col gap-f55 md:gap-f89">
   {#each wide as place, index (place.title)}
-    <article class={cn("grid items-center gap-f21 md:gap-f55", index % 2 === 0 ? "md:grid-golden-reverse" : "md:grid-golden")}>
+    <article class={cn("reveal grid items-center gap-f21 md:gap-f55", index % 2 === 0 ? "md:grid-golden-reverse" : "md:grid-golden")}>
       <enhanced:img
+        loading="lazy"
         src={place.image}
         alt={place.alt}
         sizes="(min-width: 48rem) 62vw, 100vw"

@@ -11,6 +11,7 @@
     <p class="font-display text-subhead text-balance">Een huis vol warmte, een tuin om in te dwalen</p>
 
     <enhanced:img
+      loading="lazy"
       src="#lib/assets/brand/logo.png?w=240"
       alt="Logo van Landgoed Remmerstein: de klokkentoren van het huis"
       class="mx-auto h-44 w-auto opacity-95 invert"

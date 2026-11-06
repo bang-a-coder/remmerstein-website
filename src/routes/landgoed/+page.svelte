@@ -57,6 +57,7 @@
     </p>
 
     <enhanced:img
+      loading="lazy"
       src="#lib/assets/estate/coat-of-arms.png"
       alt="Familiewapen met twee gouden leeuwen en de wapenspreuk Craignez Honte"
       sizes="(min-width: 40rem) 400px, 80vw"
@@ -77,10 +78,11 @@
     </div>
 
     <enhanced:img
+      loading="lazy"
       src="#lib/assets/estate/etching.jpg"
       alt="Oude ets van Het Huis Remmerstein"
       sizes="(min-width: 40rem) 620px, 100vw"
-      class="w-full rounded-image shadow-card"
+      class="reveal w-full rounded-image shadow-card"
     />
 
     <p>
@@ -90,10 +92,11 @@
     </p>
 
     <enhanced:img
+      loading="lazy"
       src="#lib/assets/estate/medallion.jpg"
       alt="Ronde sepiatekening van Rhenen gezien vanaf de rivier"
       sizes="(min-width: 40rem) 400px, 80vw"
-      class="mx-auto w-full max-w-89 rounded-full shadow-card"
+      class="reveal mx-auto w-full max-w-89 rounded-full shadow-card"
     />
 
     <p>
@@ -103,16 +106,17 @@
     </p>
 
     <enhanced:img
+      loading="lazy"
       src="#lib/assets/estate/tower.jpg"
       alt="Ronde bakstenen toren aan het einde van een houten brug over het water"
       sizes="(min-width: 40rem) 620px, 100vw"
-      class="aspect-[1/1.272] w-full rounded-image object-cover shadow-card"
+      class="reveal aspect-[1/1.272] w-full rounded-image object-cover shadow-card"
     />
   </div>
 </section>
 
 <section class="bg-forest px-gutter py-section">
-  <div class="mx-auto max-w-gallery rounded-card bg-cream p-f21 text-ink shadow-card md:p-f55">
+  <div class="reveal mx-auto max-w-gallery rounded-card bg-cream p-f21 text-ink shadow-card md:p-f55">
     <div class="grid items-center gap-f34 lg:grid-golden-reverse lg:gap-f55">
       <div>
         <img src={rijksdienst} alt="Rijksdienst voor het Cultureel Erfgoed" width="300" height="119" class="mx-auto w-full max-w-75 mix-blend-multiply lg:mx-0" />
@@ -136,12 +140,14 @@
 
   <div class="mx-auto mt-f34 grid max-w-gallery gap-f8 md:gap-f13 grid-golden">
     <enhanced:img
+      loading="lazy"
       src="#lib/assets/estate/forest.jpg"
       alt="Kale beuken in het bos met een tapijt van rood blad"
       sizes="(min-width: 48rem) 740px, 62vw"
       class="h-55 w-full rounded-image object-cover md:h-[clamp(13rem,30vw,28rem)]"
     />
     <enhanced:img
+      loading="lazy"
       src="#lib/assets/estate/forest-lane.jpg"
       alt="Laan door het bos met het huis in de verte"
       sizes="(min-width: 48rem) 460px, 38vw"
@@ -189,10 +195,11 @@
     </div>
 
     <enhanced:img
+      loading="lazy"
       src="#lib/assets/estate/tersteeg.jpg"
       alt="Zwart-witfoto van tuinarchitect D.F. Tersteeg aan zijn bureau"
       sizes="(min-width: 40rem) 620px, 100vw"
-      class="aspect-[1.618] w-full rounded-image object-cover shadow-card"
+      class="reveal aspect-[1.618] w-full rounded-image object-cover shadow-card"
     />
 
     <div class="space-y-f21">
@@ -211,10 +218,11 @@
     </div>
 
     <enhanced:img
+      loading="lazy"
       src="#lib/assets/estate/border-plan.jpg"
       alt="Beplantingsplan van de eerste border rechts langs de pergola"
       sizes="(min-width: 40rem) 620px, 100vw"
-      class="w-full rounded-image shadow-card"
+      class="reveal w-full rounded-image shadow-card"
     />
 
     <div class="space-y-f21">

@@ -22,10 +22,11 @@
 <div class={cn("mx-auto grid max-w-gallery grid-cols-2 gap-f8 md:grid-cols-13 md:gap-f13", className)}>
   {#each photos as photo (photo.image)}
     <enhanced:img
+      loading="lazy"
       src={photo.image}
       alt={photo.alt}
       sizes="(min-width: 48rem) 66vw, 100vw"
-      class={cn("size-full rounded-image object-cover", SPANS[photo.span], photo.class)}
+      class={cn("reveal size-full rounded-image object-cover", SPANS[photo.span], photo.class)}
     />
   {/each}
 </div>

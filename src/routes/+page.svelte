@@ -62,10 +62,11 @@
     <h1 class="text-hero">Landgoed Remmerstein</h1>
     <p class="font-display text-heading tracking-[0.02em] whitespace-nowrap max-md:text-brass-light">Anno 1912</p>
   </div>
+  <span class="cue" aria-hidden="true"></span>
 </Hero>
 
 <section class="bg-cream px-gutter py-section">
-  <div class="mx-auto grid max-w-gallery items-center gap-f55 md:grid-golden-reverse md:gap-f89">
+  <div class="reveal mx-auto grid max-w-gallery items-center gap-f55 md:grid-golden-reverse md:gap-f89">
     <img
       src={netherlands}
       alt="Kaart van Nederland met een stip op de ligging van Remmerstein"
@@ -91,6 +92,7 @@
 
 <div class="relative h-[clamp(21rem,38.2vw,34rem)]">
   <enhanced:img
+    loading="lazy"
     src="#lib/assets/home/house-front.jpg"
     alt="Het landhuis met rieten dak achter siergrassen en borders"
     sizes="100vw"
@@ -103,7 +105,7 @@
   <div class="mx-auto max-w-page">
     <div class="grid gap-f34 md:grid-golden-reverse md:gap-f55">
       <h2 class="text-heading">Actueel nieuws</h2>
-      <article class="rounded-card bg-cream p-f21 text-ink shadow-card md:p-f34">
+      <article class="reveal rounded-card bg-cream p-f21 text-ink shadow-card md:p-f34">
         <h3 class="font-display text-title">Open Tuindag</h3>
         <div class="mt-f13 max-w-column space-y-f13">
           <p>
@@ -126,10 +128,11 @@
       {#each events as event (event.label)}
         <a
           href={event.href}
-          class="group flex flex-col overflow-hidden rounded-card bg-cream text-ink shadow-card transition-transform duration-377 ease-gold hover:-translate-y-1"
+          class="reveal group flex flex-col overflow-hidden rounded-card bg-cream text-ink shadow-card transition-transform duration-377 ease-gold hover:-translate-y-1"
         >
           <span class="block aspect-[1.618] overflow-hidden">
             <enhanced:img
+              loading="lazy"
               src={event.image}
               alt={event.alt}
               sizes="(min-width: 48rem) 30vw, 90vw"
@@ -150,7 +153,7 @@
 
     <h2 class="mt-f89 text-heading">& meer</h2>
     <div class="mt-f34 grid gap-f13 md:gap-f21 lg:grid-golden">
-      <article class="grid overflow-hidden rounded-card bg-cream text-ink shadow-card md:grid-cols-2">
+      <article class="reveal grid overflow-hidden rounded-card bg-cream text-ink shadow-card md:grid-cols-2">
         <div class="p-f21 md:p-f34">
           <p class="eyebrow text-brass">Hout te koop</p>
           <h3 class="mt-f5 font-display text-title">Uit de bossen van Landgoed Remmerstein</h3>
@@ -160,6 +163,7 @@
           </p>
         </div>
         <enhanced:img
+          loading="lazy"
           src="#lib/assets/home/firewood.jpg"
           alt="Hoge stapel gekloofd brandhout"
           sizes="(min-width: 64rem) 30vw, 90vw"
@@ -168,7 +172,7 @@
       </article>
       <a
         href="/contact"
-        class="group flex flex-col justify-between gap-f34 rounded-card bg-cream p-f21 text-ink shadow-card transition-transform duration-377 ease-gold hover:-translate-y-1 md:p-f34"
+        class="reveal group flex flex-col justify-between gap-f34 rounded-card bg-cream p-f21 text-ink shadow-card transition-transform duration-377 ease-gold hover:-translate-y-1 md:p-f34"
       >
         <span>
           <span class="block eyebrow text-brass">Aanvraag op maat</span>
@@ -187,7 +191,7 @@
   <div class="@container mx-auto max-w-page">
     <h2 class="text-center text-heading md:text-[5.2cqi]/[1.2] md:whitespace-nowrap">Honderdtwintig jaar Geschiedenis</h2>
 
-    <dl class="mx-auto mt-f55 grid max-w-gallery divide-forest/13 text-center max-md:divide-y md:grid-cols-3 md:divide-x">
+    <dl class="reveal mx-auto mt-f55 grid max-w-gallery divide-forest/13 text-center max-md:divide-y md:grid-cols-3 md:divide-x">
       {#each stats as stat (stat.label)}
         <div class="flex flex-col-reverse gap-f8 py-f21 md:px-f34 md:py-0">
           <dt class="eyebrow text-brass">{stat.label}</dt>
@@ -212,8 +216,9 @@
       </div>
     </div>
 
-    <div class="relative overflow-hidden rounded-card shadow-card">
+    <div class="reveal relative overflow-hidden rounded-card shadow-card">
       <enhanced:img
+        loading="lazy"
         src="#lib/assets/home/location-map.png"
         alt="Kaart van de omgeving van Rhenen met de ligging van het landgoed"
         sizes="(min-width: 64rem) 60vw, 90vw"
@@ -242,6 +247,40 @@
   @keyframes drift {
     to {
       transform: translateY(-10svh);
+    }
+  }
+
+  /* A thin line that invites the scroll, sitting in the space under the title. */
+  .cue {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    height: var(--spacing-f34);
+    overflow: hidden;
+    background: rgb(255 255 244 / 0.21);
+  }
+
+  .cue::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-cream);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cue::after {
+      animation: cue 2584ms var(--ease-gold) infinite;
+    }
+  }
+
+  @keyframes cue {
+    from {
+      transform: translateY(-100%);
+    }
+    61.8%,
+    to {
+      transform: translateY(100%);
     }
   }
 </style>

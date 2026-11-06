@@ -91,7 +91,7 @@
 />
 
 {#snippet offer(item: Offer)}
-  <article id={item.id} class="mx-auto grid max-w-gallery gap-f34 lg:grid-golden-reverse lg:gap-f89">
+  <article id={item.id} class="reveal mx-auto grid max-w-gallery gap-f34 lg:grid-golden-reverse lg:gap-f89">
     <div class="lg:sticky lg:top-f89 lg:self-start">
       <p class="font-ui text-fine font-medium text-brass">{item.eyebrow}</p>
       <h2 class="mt-f8 text-heading">{item.title}</h2>

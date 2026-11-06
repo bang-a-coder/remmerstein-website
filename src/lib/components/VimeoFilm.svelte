@@ -26,7 +26,7 @@
         class="group block size-full cursor-pointer"
         onclick={() => (playing = true)}
       >
-        <enhanced:img src={poster} alt="" sizes="(min-width: 64rem) 1000px, 100vw" class="size-full object-cover" />
+        <enhanced:img loading="lazy" src={poster} alt="" sizes="(min-width: 64rem) 1000px, 100vw" class="size-full object-cover" />
         <span
           class="absolute top-1/2 left-1/2 flex size-21 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream/90 text-forest shadow-card backdrop-blur-md transition-transform duration-377 ease-gold group-hover:scale-110"
         >

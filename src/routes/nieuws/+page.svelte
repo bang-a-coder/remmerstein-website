@@ -12,8 +12,8 @@
   <h1 class="text-center text-display text-cream">Nieuws</h1>
 
   <div class="mx-auto mt-f55 flex max-w-column flex-col gap-f21">
-    {#each news as item (item.date)}
-      <article class="rounded-card bg-cream p-f21 text-ink shadow-card md:p-f34">
+    {#each news as item, index (item.date)}
+      <article class="reveal rounded-card bg-cream p-f21 text-ink shadow-card md:p-f34">
         <time datetime={item.date} class="block eyebrow text-brass">
           {dateFormat.format(new Date(item.date))}
         </time>
@@ -31,7 +31,7 @@
             {/if}
           </div>
         {/if}
-        <enhanced:img src={item.image} alt={item.alt} sizes="(min-width: 40rem) 600px, 100vw" class="mt-f21 w-full rounded-image" />
+        <enhanced:img loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "auto"} src={item.image} alt={item.alt} sizes="(min-width: 40rem) 600px, 100vw" class="mt-f21 w-full rounded-image" />
       </article>
     {/each}
   </div>
