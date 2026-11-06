@@ -46,8 +46,11 @@ if (command === "sync") process.exit(0);
 if (command === "run") process.exit(ssh(rest.join(" ")));
 
 if (command === "preview") {
-  const status = ssh("bun --bun run build 2>&1 | tail -1");
-  if (status !== 0) process.exit(status);
+  const status = ssh("bun --bun run build > $HOME/remmerstein-dev/build.log 2>&1 || (tail -20 $HOME/remmerstein-dev/build.log; exit 1)");
+  if (status !== 0) {
+    console.error("build failed, the preview still shows the previous build");
+    process.exit(status);
+  }
   startInBackground(PREVIEW_PORT, "bun scripts/serve.ts", "serve.log");
   process.exit(0);
 }

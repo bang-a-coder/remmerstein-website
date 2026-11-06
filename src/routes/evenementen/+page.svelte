@@ -2,6 +2,7 @@
   import Facts from "#lib/components/Facts.svelte";
   import Gallery, { type Photo } from "#lib/components/Gallery.svelte";
   import Hero from "#lib/components/Hero.svelte";
+  import MoreLink from "#lib/components/MoreLink.svelte";
   import Places, { type Place } from "#lib/components/Places.svelte";
   import Seo from "#lib/components/Seo.svelte";
   import { offers, type Offer } from "#lib/content/events.ts";
@@ -21,12 +22,12 @@
   import weddings from "#lib/assets/home/weddings.jpg?enhanced&w=2000;1200;800;400";
 
   const gallery: Photo[] = [
-    { image: meetings, alt: "Gasten aan gedekte tafels tijdens een bijeenkomst", class: "h-48 md:h-85.5" },
-    { image: drawingRoom, alt: "Gedekte tafel met bloemen in een kamer met staande klok", class: "h-48 md:col-span-2 md:h-85.5" },
-    { image: pergola, alt: "Bezoekers op het gazon voor de pergola", class: "col-span-2 h-50 md:col-span-1 md:h-66" },
-    { image: achterhof, alt: "Huwelijksceremonie met gasten op witte stoelen in het achterhof", class: "col-span-2 h-50 md:col-span-1 md:h-66" },
-    { image: visitors, alt: "Bezoekers wandelen door de tuin naast het huis", class: "col-span-2 h-50 md:col-span-1 md:h-66" },
-    { image: weddings, alt: "Bruidspaar met gasten voor het landhuis", class: "col-span-2 h-67 object-[47.7%_67.8%] md:col-span-3" },
+    { image: drawingRoom, alt: "Gedekte tafel met bloemen in een kamer met staande klok", span: 8 },
+    { image: meetings, alt: "Gasten aan gedekte tafels tijdens een bijeenkomst", span: 5 },
+    { image: pergola, alt: "Bezoekers op het gazon voor de pergola", span: 4 },
+    { image: achterhof, alt: "Huwelijksceremonie met gasten op witte stoelen in het achterhof", span: "middle" },
+    { image: visitors, alt: "Bezoekers wandelen door de tuin naast het huis", span: 4 },
+    { image: weddings, alt: "Bruidspaar met gasten voor het landhuis", span: 13, class: "object-[47.7%_67.8%]" },
   ];
 
   const rooms: Place[] = [
@@ -90,18 +91,21 @@
 />
 
 {#snippet offer(item: Offer)}
-  <article>
-    <div class="column">
-      <p class="text-base/[1.2] tracking-normal">{item.eyebrow}</p>
-      <h2 class="mt-1 text-heading">{item.title}</h2>
+  <article id={item.id} class="mx-auto grid max-w-gallery gap-f34 lg:grid-golden-reverse lg:gap-f89">
+    <div class="lg:sticky lg:top-f89 lg:self-start">
+      <p class="font-ui text-fine font-medium text-brass">{item.eyebrow}</p>
+      <h2 class="mt-f8 text-heading">{item.title}</h2>
+      <div class="mt-f21">
+        <Facts stacked facts={item.facts} />
+      </div>
     </div>
-    <div class="mt-9.25">
-      <Facts facts={item.facts} />
-    </div>
-    <div class="column mt-9.25 space-y-5 text-base/6">
-      {#each item.body as paragraph (paragraph)}
-        <p>{paragraph}</p>
-      {/each}
+    <div class="max-w-column">
+      <div class="space-y-f21">
+        {#each item.body as paragraph (paragraph)}
+          <p>{paragraph}</p>
+        {/each}
+      </div>
+      <MoreLink href="/contact" class="mt-f34 text-forest">Vraag beschikbaarheid aan</MoreLink>
     </div>
   </article>
 {/snippet}
@@ -118,27 +122,27 @@
       class="absolute inset-0 size-full object-cover object-left md:object-center"
     />
   {/snippet}
-  <h1 class="text-hero max-md:text-[11.6vw]/[1.3]">Evenementen, Huwelijken & Film</h1>
+  <h1 class="text-hero">Evenementen, Huwelijken & Film</h1>
 </Hero>
 
-<div class="bg-cream px-6.25 pt-6.25 pb-6.25 md:pt-15 md:pb-15">
-  <div class="space-y-12.5 md:space-y-27.5">
+<div class="bg-cream px-gutter py-section">
+  <div class="space-y-f89 lg:space-y-f144">
     {#each offers.slice(0, 2) as item (item.title)}
       {@render offer(item)}
     {/each}
   </div>
-  <Gallery photos={gallery} class="mt-9.25" />
-  <div class="mt-12.5 space-y-12.5 md:mt-21 md:space-y-30">
+  <Gallery photos={gallery} class="my-f89 lg:my-f144" />
+  <div class="space-y-f89 lg:space-y-f144">
     {#each offers.slice(2) as item (item.title)}
       {@render offer(item)}
     {/each}
   </div>
 </div>
 
-<section class="bg-forest px-5 py-10 text-white md:py-20">
-  <Places squares={rooms} wide={roomsWide} />
+<section class="bg-forest px-gutter py-section text-cream">
+  <Places pair={rooms} wide={roomsWide} />
 </section>
 
-<section class="bg-cream px-5 py-10 text-forest md:py-20">
-  <Places squares={gardens} wide={gardensWide} />
+<section class="bg-cream px-gutter py-section text-forest">
+  <Places pair={gardens} wide={gardensWide} />
 </section>

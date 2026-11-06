@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/inter/wght.css";
-@import "@fontsource-variable/inter-tight/wght.css";
 
 /* Cinzel waits rather than swaps, so a slow connection never shows the titles in the wrong font. */
 @font-face {
@@ -19,25 +18,25 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #000000;
-  --card: #ffffff;
-  --card-foreground: #000000;
-  --popover: #ffffff;
-  --popover-foreground: #000000;
+  --background: #fffff4;
+  --foreground: #14241e;
+  --card: #fffff4;
+  --card-foreground: #14241e;
+  --popover: #fffff4;
+  --popover-foreground: #14241e;
   --primary: #1b4d3f;
-  --primary-foreground: #ffffff;
+  --primary-foreground: #fffff4;
   --secondary: #fffff4;
   --secondary-foreground: #1b4d3f;
-  --muted: #f3f3e9;
-  --muted-foreground: #666666;
-  --accent: #e6eee9;
+  --muted: #f1f1e4;
+  --muted-foreground: #47564f;
+  --accent: #e6eee0;
   --accent-foreground: #1b4d3f;
   --destructive: #b42318;
-  --border: rgb(0 0 0 / 0.08);
-  --input: rgb(0 0 0 / 0.08);
-  --ring: #1b4d3f;
-  --radius: 0.625rem;
+  --border: rgb(27 77 63 / 0.13);
+  --input: rgb(27 77 63 / 0.21);
+  --ring: #8a6a2f;
+  --radius: 0.5rem;
 }
 
 @theme inline {
@@ -59,46 +58,79 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 5px);
 }
 
 @theme {
   --font-display: "Cinzel Variable", Georgia, serif;
   --font-body: "Urlaub Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-ui: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-menu: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
 
+  /* 60-30-10: cream carries the page, forest the weight, brass the detail. */
   --color-forest: #1b4d3f;
+  --color-forest-deep: #123429;
   --color-cream: #fffff4;
+  --color-ink: #14241e;
+  --color-ink-soft: #47564f;
+  --color-brass: #8a6a2f;
+  --color-brass-light: #dcc391;
   --color-charcoal: #333333;
-  --color-ink: rgb(0 0 0 / 0.8);
 
-  /* Fluid sizes: each runs from its phone value at 390px to its desktop value at 1440px. */
-  --text-display: clamp(2.25rem, min(12.3vw, 2.72rem + 1.143vw), 3.75rem);
-  --text-display--line-height: 1;
-  --text-hero: clamp(2.25rem, min(12.3vw, 2.629rem + 1.524vw), 4rem);
-  --text-hero--line-height: 1;
-  --text-heading: clamp(1.875rem, 9.23vw, 2.25rem);
+  /*
+    Golden type scale. Each step is √φ (1.272) above the last, so two steps make φ.
+    Sizes run fluidly from a 16px base on a 390px phone to an 18px base at 1440px.
+  */
+  --text-fine: clamp(0.8125rem, 0.789rem + 0.095vw, 0.875rem);
+  --text-fine--line-height: 1.5;
+  --text-body: clamp(1rem, 0.954rem + 0.19vw, 1.125rem);
+  --text-body--line-height: 1.618;
+  --text-lead: clamp(1.25rem, 1.18rem + 0.286vw, 1.4375rem);
+  --text-lead--line-height: 1.5;
+  --text-title: clamp(1.625rem, 1.555rem + 0.286vw, 1.8125rem);
+  --text-title--line-height: 1.272;
+  --text-subhead: clamp(1.875rem, 1.7125rem + 0.667vw, 2.3125rem);
+  --text-subhead--line-height: 1.272;
+  --text-heading: clamp(1.75rem, min(9.23vw, 1.994rem + 1.048vw), 2.9375rem);
   --text-heading--line-height: 1.2;
-  --text-contact: clamp(1.75rem, 1.814rem + 0.762vw, 2.5rem);
-  --text-contact--line-height: 1;
-  --text-year: clamp(2.5rem, 2.629rem + 1.524vw, 4rem);
-  --text-year--line-height: 1.2;
-  --text-timeline: clamp(1.125rem, 0.949rem + 1.029vw, 1.88rem);
-  --text-timeline--line-height: 1.5;
+  --text-display: clamp(2.5rem, 2.036rem + 1.905vw, 3.75rem);
+  --text-display--line-height: 1.1;
+  --text-hero: clamp(2.25rem, min(11.8vw, 2.179rem + 2.857vw), 4.75rem);
+  --text-hero--line-height: 1.05;
 
-  --spacing-gutter: clamp(1.25rem, 3.5vw, 3.125rem);
+  /* Fibonacci spacing. Named by pixel value. */
+  --spacing-f5: 0.3125rem;
+  --spacing-f8: 0.5rem;
+  --spacing-f13: 0.8125rem;
+  --spacing-f21: 1.3125rem;
+  --spacing-f34: 2.125rem;
+  --spacing-f55: 3.4375rem;
+  --spacing-f89: 5.5625rem;
+  --spacing-f144: 9rem;
+  --spacing-gutter: clamp(1.3125rem, 0.523rem + 3.24vw, 3.4375rem);
+  --spacing-section: clamp(3.4375rem, 1.37rem + 8.48vw, 9rem);
+
   --container-column: 40.625rem;
   --container-gallery: 75rem;
   --container-page: 100rem;
+
+  /* Concentric corners: a 13px card with 8px of inset holds a 5px image. */
+  --radius-card: 13px;
+  --radius-image: 8px;
+
+  --shadow-card: 0 1px 2px rgb(18 52 41 / 0.08), 0 8px 21px -8px rgb(18 52 41 / 0.16), 0 21px 55px -21px rgb(18 52 41 / 0.24);
+
+  --ease-gold: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5625rem;
+    color-scheme: light;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -107,7 +139,9 @@
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-body);
-    letter-spacing: -0.02em;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    letter-spacing: -0.01em;
     text-wrap: pretty;
   }
 
@@ -116,7 +150,7 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: normal;
+    letter-spacing: 0.005em;
     text-wrap: balance;
   }
 
@@ -132,13 +166,19 @@
   /* Urlaub Grotesk has no bold, so bold text falls back to Inter. */
   strong {
     font-family: var(--font-ui);
-    font-weight: 700;
-    letter-spacing: normal;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
   }
 
   :focus-visible {
     outline: 2px solid var(--ring);
-    outline-offset: 2px;
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
   ::selection {
@@ -161,6 +201,36 @@
 
 @utility column {
   @apply mx-auto w-full max-w-column;
+}
+
+/* The golden section: 61.8% and 38.2%. */
+@utility grid-golden {
+  grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+}
+
+@utility grid-golden-reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+}
+
+/* Small tracked capitals for labels. Letter-spacing keeps capitals open at small sizes. */
+@utility eyebrow {
+  font-family: var(--font-ui);
+  font-size: var(--text-fine);
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* A three-line initial for the opening of long reads. */
+@utility dropcap {
+  &::first-letter {
+    -webkit-initial-letter: 3;
+    initial-letter: 3;
+    margin-inline-end: 0.13em;
+    color: var(--color-forest);
+    font-family: var(--font-display);
+  }
 }
 
 /* Keep the nav still while the page underneath crossfades. */

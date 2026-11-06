@@ -31,12 +31,12 @@
   ];
 
   const gallery: Photo[] = [
-    { image: archive1, alt: "Oude foto van de tuin met het gazon en de paden", class: "h-48 rounded-[10px] md:h-85.5" },
-    { image: archive2, alt: "Oude foto van het huis achter de pergola", class: "h-48 rounded-[10px] md:col-span-2 md:h-85.5" },
-    { image: achterhof, alt: "Gasten op het gazon van het achterhof", class: "col-span-2 h-67 rounded-[10px] object-[51.5%_68.2%] md:col-span-3" },
-    { image: pergola, alt: "Bezoekers in de tuin bij de pergola", class: "col-span-2 h-50 rounded-[10px] md:col-span-1 md:h-66" },
-    { image: gardenWall, alt: "Oude gemetselde muur met waterbassin en siergrassen", class: "col-span-2 h-50 rounded-[10px] md:col-span-1 md:h-66" },
-    { image: visitors, alt: "Bezoekers wandelen door de tuin naast het huis", class: "col-span-2 h-50 rounded-[10px] md:col-span-1 md:h-66" },
+    { image: archive2, alt: "Oude foto van het huis achter de pergola", span: 8 },
+    { image: archive1, alt: "Oude foto van de tuin met het gazon en de paden", span: 5 },
+    { image: achterhof, alt: "Gasten op het gazon van het achterhof", span: 13, class: "object-[51.5%_68.2%]" },
+    { image: pergola, alt: "Bezoekers in de tuin bij de pergola", span: 4 },
+    { image: gardenWall, alt: "Oude gemetselde muur met waterbassin en siergrassen", span: "middle" },
+    { image: visitors, alt: "Bezoekers wandelen door de tuin naast het huis", span: 4 },
   ];
 
   const partners = [
@@ -52,7 +52,7 @@
   description="De geschiedenis van Landgoed Remmerstein, van de eerste vermelding in 1462 tot de familie die het landgoed vandaag beheert."
 />
 
-<Hero class="px-5 pb-17">
+<Hero>
   {#snippet media()}
     <img src={heroPreview} alt="" class="absolute inset-0 size-full scale-110 object-cover blur-xl object-top" />
     <enhanced:img
@@ -67,16 +67,16 @@
   <h1 class="text-hero">Geschiedenis & Familie</h1>
 </Hero>
 
-<section class="bg-forest px-7.5 py-24 md:px-5">
+<section class="bg-forest px-gutter py-section">
   <h2 class="sr-only">Tijdlijn</h2>
   <Timeline />
 </section>
 
-<section class="bg-cream px-6.25 py-15">
+<section class="bg-cream px-gutter py-section">
   <div class="column">
     <h2 class="text-heading">Familie Geschiedenis</h2>
-    <div class="mt-9.25 space-y-5 text-base/6">
-      <p>
+    <div class="mt-f34 space-y-f21">
+      <p class="dropcap">
         Martinus Cornelis Philipse werd geboren in 1883. Philipse schreef zich in voor een opleiding tot houtvester. Dit
         was een wetenschappelijke opleiding voor bosbeheer. In 1908, op 25-jarige leeftijd, kwam hij naar Rhenen omdat hij
         in 1907 het landgoed Remmerstein had gekocht en later in 1913 delen in de Blauwe Kamer zou erven.
@@ -89,16 +89,16 @@
     </div>
   </div>
 
-  <ul class="mx-auto mt-9.25 flex max-w-225 flex-col items-center gap-4 md:flex-row md:items-start md:justify-between">
+  <ul class="mx-auto my-f55 flex max-w-225 flex-col items-center gap-f34 md:flex-row md:items-start md:justify-between">
     {#each portraits as portrait (portrait.caption)}
-      <li class="w-50 text-center text-base/6">
-        <enhanced:img src={portrait.image} alt={portrait.alt} sizes="200px" class="size-50 rounded-full object-cover" />
-        <p class="mt-4 min-h-12 whitespace-pre-line">{portrait.caption}</p>
+      <li class="w-55 text-center">
+        <enhanced:img src={portrait.image} alt={portrait.alt} sizes="220px" class="mx-auto size-55 rounded-full object-cover shadow-card" />
+        <p class="mt-f13 text-fine text-ink-soft">{portrait.caption}</p>
       </li>
     {/each}
   </ul>
 
-  <div class="column mt-9.25 space-y-5 text-base/6">
+  <div class="column space-y-f21">
     <p>
       Zij kregen twee kinderen: Willem Jacob Dominicus (1913–2005) en Anna Cornelia (1915–2010). Willem werd diplomaat en
       bleef ongehuwd. Anna huwde in 1937 met mr. Samuel Pieter baron Bentinck. Uit dit huwelijk werden twee dochters
@@ -112,25 +112,26 @@
   </div>
 </section>
 
-<section class="bg-forest px-5 pt-16.75 pb-23.5 text-center text-white">
-  <h2 class="text-heading">Toekomst Visie</h2>
-  <p class="column mt-5 text-2xl/9">
+<section class="bg-forest px-gutter py-section text-center text-cream">
+  <h2 class="eyebrow text-brass-light">Toekomst Visie</h2>
+  <p class="mx-auto mt-f21 max-w-column font-display text-subhead text-balance">
     Als beheerders van het landgoed hebben wij één duidelijk doel. Het landgoed in goede staat na laten aan de volgende
     generaties.
   </p>
 </section>
 
-<section class="bg-cream px-6.25 pt-12.5">
+<section class="bg-cream px-gutter pt-section">
   <VimeoFilm />
-  <Gallery photos={gallery} class="mt-9.25 max-w-250" />
+  <Gallery photos={gallery} class="mt-f34" />
 </section>
 
-<section class="bg-cream px-6.25 pt-15">
-  <h2 class="column text-heading">Onze Partners</h2>
-  <ul class="mx-auto mt-9.25 grid w-fit gap-4 md:grid-cols-2">
+<section class="bg-cream px-gutter py-section">
+  <h2 class="text-center eyebrow text-brass">Onze Partners</h2>
+  <ul class="mx-auto mt-f34 grid max-w-gallery grid-cols-2 items-center gap-x-f34 gap-y-f21 md:grid-cols-4">
     {#each partners as partner (partner.alt)}
       <li>
-        <enhanced:img src={partner.image} alt={partner.alt} sizes="280px" class="h-25 w-70 object-contain" />
+        <!-- Multiply drops the white boxes some logos come with, so they sit on the cream. -->
+        <enhanced:img src={partner.image} alt={partner.alt} sizes="280px" class="mx-auto h-21 w-full object-contain mix-blend-multiply" />
       </li>
     {/each}
   </ul>

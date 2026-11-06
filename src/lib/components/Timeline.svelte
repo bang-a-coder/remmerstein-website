@@ -20,14 +20,14 @@
   ];
 </script>
 
-<ol class="mx-auto flex max-w-[49.875rem] flex-col gap-5 text-white">
+<ol class="mx-auto flex max-w-[50rem] flex-col gap-f21 text-cream">
   {#each moments as moment (moment.year)}
-    <li class="moment grid grid-cols-[5.75rem_minmax(0,1fr)] gap-x-6 md:grid-cols-[8.75rem_minmax(0,1fr)] md:gap-x-12">
-      <div class="flex flex-col items-center gap-5">
-        <span class="year font-display text-year font-bold tracking-[-0.5px]">{moment.year}</span>
-        <span class="line relative w-0.75 grow overflow-hidden bg-white/5"></span>
+    <li class="moment grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-f21 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-x-f55">
+      <div class="flex flex-col items-center gap-f13">
+        <span class="year font-display text-display font-medium text-brass-light">{moment.year}</span>
+        <span class="line relative w-px grow overflow-hidden bg-cream/13"></span>
       </div>
-      <p class="text pt-1 pb-28 text-timeline tracking-normal md:pt-8 md:pb-24">{moment.text}</p>
+      <p class="text pt-f5 pb-f89 text-lead md:pt-f13 md:text-title">{moment.text}</p>
     </li>
   {/each}
 </ol>
@@ -37,7 +37,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: white;
+    background: var(--color-brass-light);
   }
 
   /* Without scroll-driven animation support, everything simply shows in its finished state. */

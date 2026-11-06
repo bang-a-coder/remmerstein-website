@@ -9,8 +9,8 @@
   let playing = $state(false);
 </script>
 
-<figure class="mx-auto max-w-250">
-  <div class="relative aspect-video overflow-hidden rounded-[10px] bg-forest">
+<figure class="mx-auto max-w-gallery">
+  <div class="relative aspect-video overflow-hidden rounded-card bg-forest shadow-card">
     {#if playing}
       <iframe
         src={`https://player.vimeo.com/video/${VIDEO_ID}?autoplay=1&dnt=1`}
@@ -28,14 +28,14 @@
       >
         <enhanced:img src={poster} alt="" sizes="(min-width: 64rem) 1000px, 100vw" class="size-full object-cover" />
         <span
-          class="absolute top-1/2 left-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-forest/90 text-white transition-transform duration-300 group-hover:scale-110"
+          class="absolute top-1/2 left-1/2 flex size-21 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream/90 text-forest shadow-card backdrop-blur-md transition-transform duration-377 ease-gold group-hover:scale-110"
         >
           <PlayIcon size={32} fill="currentColor" class="ml-1" />
         </span>
       </button>
     {/if}
   </div>
-  <figcaption class="mt-2 text-right text-sm/6">
-    <a href={`https://vimeo.com/${VIDEO_ID}`} class="underline-offset-4 hover:underline">Bekijk op Vimeo</a>
+  <figcaption class="mt-f8 text-right text-fine text-ink-soft">
+    <a href={`https://vimeo.com/${VIDEO_ID}`} class="underline decoration-brass underline-offset-4 transition-colors duration-233 hover:text-forest">Bekijk op Vimeo</a>
   </figcaption>
 </figure>

@@ -1,4 +1,5 @@
 export type Offer = {
+  id: string;
   eyebrow: string;
   title: string;
   facts: string[];
@@ -10,6 +11,7 @@ const GROUNDS = "Tuin &\nbos toegang";
 
 export const offers: Offer[] = [
   {
+    id: "huwelijken",
     eyebrow: "Een speciale locatie voor de speciaalste dag",
     title: "Huwelijken",
     facts: ["Tot 60 gasten", ROOMS, GROUNDS, "Catering via lokale\npartners (10% kurkgeld)", "Vanaf €800,-"],
@@ -19,6 +21,7 @@ export const offers: Offer[] = [
     ],
   },
   {
+    id: "meetings",
     eyebrow: "Focusgesprekken, PR events, heidagen en meer",
     title: "Evenementen & Meetings",
     facts: ["Tot 60 gasten", ROOMS, GROUNDS, "Catering via\nlokale partners", "Vanaf €500,-"],
@@ -29,6 +32,7 @@ export const offers: Offer[] = [
     ],
   },
   {
+    id: "tuinbezoek",
     eyebrow: "Genieten in de prachtige tuin van Remmerstein",
     title: "Tuinbezoek",
     facts: ["Tot 30 gasten", "Tuin", "Koffie & thee\ninbegrepen", "Vanaf €100,-"],
@@ -38,6 +42,7 @@ export const offers: Offer[] = [
     ],
   },
   {
+    id: "film",
     eyebrow: "Breng uw verhaal tot leven",
     title: "Film & Fotografie",
     facts: ["Tot 6 personen", ROOMS, GROUNDS, "Zoals gezien in\nHet Geheugenspel", "Vanaf €150,-"],

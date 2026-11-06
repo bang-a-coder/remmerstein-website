@@ -1,23 +1,17 @@
 <script lang="ts">
-  import { cn } from "#lib/utils.ts";
-
-  let { facts, inline = false }: { facts: string[]; inline?: boolean } = $props();
+  let { facts, stacked = false }: { facts: string[]; stacked?: boolean } = $props();
 </script>
 
-<ul
-  class={cn(
-    "flex items-center justify-center text-center text-[clamp(0.8rem,4.1vw,1rem)]/[1.2] tracking-normal",
-    !inline && "flex-wrap gap-y-5.5 lg:flex-nowrap",
-  )}
->
-  {#each facts as fact (fact)}
-    <li
-      class={cn(
-        "border-black px-3 whitespace-pre-line lg:not-first:border-l lg:px-4",
-        inline && "not-first:border-l",
-      )}
-    >
-      {fact}
-    </li>
-  {/each}
-</ul>
+{#if stacked}
+  <ul class="divide-y divide-forest/13 border-y border-forest/13 font-ui text-fine text-ink-soft">
+    {#each facts as fact (fact)}
+      <li class="py-f8">{fact.replace("\n", " ")}</li>
+    {/each}
+  </ul>
+{:else}
+  <ul class="flex items-center justify-center text-center font-ui text-[clamp(0.72rem,3.4vw,0.875rem)]/normal text-ink-soft">
+    {#each facts as fact (fact)}
+      <li class="border-forest/21 px-f13 whitespace-pre-line not-first:border-l md:px-f21">{fact}</li>
+    {/each}
+  </ul>
+{/if}

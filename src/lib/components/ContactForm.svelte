@@ -10,7 +10,8 @@
   const REASONS = ["Meeting & Evenementen", "Huwelijk", "Film & Fotografie", "Vrijwilligerswerk", "Anders"];
 
   const fieldClass =
-    "h-10 rounded-[10px] border-none bg-cream px-3 font-ui tracking-normal text-forest placeholder:text-[#999] focus-visible:ring-white/60";
+    "h-11 rounded-image border-input bg-white/70 px-f13 font-ui tracking-normal text-ink placeholder:text-[#66726b] focus-visible:border-brass focus-visible:ring-brass/25";
+  const labelClass = "font-ui text-fine font-medium tracking-normal text-ink";
 
   let name = $state("");
   let email = $state("");
@@ -63,19 +64,19 @@
 
 {#snippet error(field: keyof typeof errors)}
   {#if errors[field]}
-    <p id={`${field}-error`} class="font-ui text-xs tracking-normal text-[#ffc9c0]">{errors[field]}</p>
+    <p id={`${field}-error`} class="font-ui text-fine tracking-normal text-destructive">{errors[field]}</p>
   {/if}
 {/snippet}
 
 {#if status === "sent"}
-  <div role="status" class="rounded-[10px] bg-cream p-6 text-forest">
-    <p class="font-display text-2xl tracking-normal">Bedankt voor uw bericht</p>
-    <p class="mt-2 text-base/6">Wij nemen zo snel mogelijk contact met u op.</p>
+  <div role="status" class="py-f34 text-center">
+    <p class="font-display text-subhead text-forest">Bedankt voor uw bericht</p>
+    <p class="mt-f8 text-ink-soft">Wij nemen zo snel mogelijk contact met u op.</p>
   </div>
 {:else}
-  <form novalidate class="flex flex-col gap-5" onsubmit={submit}>
-    <div class="flex flex-col gap-2.5">
-      <Label for="name" class="font-ui text-xs font-medium tracking-normal text-cream">Naam</Label>
+  <form novalidate class="flex flex-col gap-f21" onsubmit={submit}>
+    <div class="flex flex-col gap-f8">
+      <Label for="name" class={labelClass}>Naam</Label>
       <Input
         id="name"
         bind:value={name}
@@ -88,8 +89,8 @@
       {@render error("name")}
     </div>
 
-    <div class="flex flex-col gap-2.5">
-      <Label for="email" class="font-ui text-xs font-medium tracking-normal text-cream">Email</Label>
+    <div class="flex flex-col gap-f8">
+      <Label for="email" class={labelClass}>Email</Label>
       <Input
         id="email"
         type="email"
@@ -103,14 +104,14 @@
       {@render error("email")}
     </div>
 
-    <div class="flex flex-col gap-2.5">
-      <Label for="reason" class="font-ui text-xs font-medium tracking-normal text-cream">Reden</Label>
+    <div class="flex flex-col gap-f8">
+      <Label for="reason" class={labelClass}>Reden</Label>
       <Select.Root type="single" bind:value={reason}>
         <Select.Trigger
           id="reason"
           aria-invalid={!!errors.reason}
           aria-describedby={errors.reason ? "reason-error" : undefined}
-          class={`${fieldClass} w-full data-[size=default]:h-10 ${reason ? "" : "text-[#999]"}`}
+          class={`${fieldClass} w-full data-[size=default]:h-11 ${reason ? "" : "text-[#66726b]"}`}
         >
           {reason || "Selecteer"}
         </Select.Trigger>
@@ -123,15 +124,15 @@
       {@render error("reason")}
     </div>
 
-    <div class="flex flex-col gap-2.5">
-      <Label for="message" class="font-ui text-xs font-medium tracking-normal text-cream">Bericht</Label>
+    <div class="flex flex-col gap-f8">
+      <Label for="message" class={labelClass}>Bericht</Label>
       <Textarea
         id="message"
         bind:value={message}
         placeholder="Wat heeft u in gedachten?"
         aria-invalid={!!errors.message}
         aria-describedby={errors.message ? "message-error" : undefined}
-        class={`${fieldClass} min-h-25 py-3`}
+        class={`${fieldClass} min-h-34 py-f13`}
       />
       {@render error("message")}
     </div>
@@ -141,13 +142,13 @@
     <Button
       type="submit"
       disabled={status === "sending"}
-      class="h-10 w-full rounded-[10px] bg-charcoal font-ui text-sm font-semibold tracking-normal text-white hover:bg-charcoal/85"
+      class="h-11 w-full rounded-image font-ui text-fine font-semibold tracking-[0.02em]"
     >
       {status === "sending" ? "Versturen..." : "Verstuur"}
     </Button>
 
     {#if status === "failed" || status === "unconnected"}
-      <p role="alert" class="rounded-[10px] bg-cream p-4 text-base/6 text-forest">
+      <p role="alert" class="rounded-image bg-accent p-f13 text-forest">
         {status === "failed" ? "Het versturen is niet gelukt." : "Dit formulier verstuurt nog geen berichten."} Mail ons
         gerust op <a href={`mailto:${EMAIL}`} class="underline underline-offset-2">{EMAIL}</a>.
       </p>
