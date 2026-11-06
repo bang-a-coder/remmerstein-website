@@ -12,7 +12,9 @@ bun run sync             # sync and make sure the server is up
 bun run remote <cmd>     # sync, then run <cmd> in the repo on clozet
 ```
 
-Dev URL: <http://clozet.ts.convex.works:4410>, reachable from any device on the tailnet.
+Dev URL: <http://100.64.0.9:4410> (or `http://clozet:4410`), reachable from any device on the tailnet.
+
+Do not use `clozet.ts.convex.works` in a browser. `convex.works` sends HSTS with `includeSubDomains`, so any browser that has visited it forces HTTPS on that name and fails with `ERR_SSL_PROTOCOL_ERROR`.
 
 Dependencies are only installed on clozet. After adding one, copy `package.json` and `bun.lock` back to the Mac:
 
@@ -38,7 +40,7 @@ Tests run on clozet against a production build, served from `build/` the way a r
 ```sh
 bun run remote "bun --bun run check"
 bun run remote "bun --bun run build"
-bun run remote "bun tests/serve.ts"                                    # serves on port 4411, leave it running
+bun run remote "bun tests/serve.ts"                                    # serves on port 4411 while testing
 
 bun run remote "BASE_URL=http://100.64.0.9:4411 bun --bun tests/behaviour.ts"   # menu, form, video, film, reduced motion, no JS
 bun run remote "BASE_URL=http://100.64.0.9:4411 bun --bun tests/sweep.ts"       # every page at 10 widths

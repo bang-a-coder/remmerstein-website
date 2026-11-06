@@ -11,7 +11,6 @@
     "sync": "bun scripts/dev.ts sync",
     "remote": "bun scripts/dev.ts run",
     "build": "vite build",
-    "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "devDependencies": {

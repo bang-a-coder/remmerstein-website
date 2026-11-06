@@ -34,7 +34,7 @@ function startServer() {
       `(setsid nohup bun --bun node_modules/vite/bin/vite.js dev --host 100.64.0.9 --port ${PORT} --strictPort > ${LOG} 2>&1 < /dev/null & ` +
       `echo "dev server started")`,
   );
-  console.log(`http://clozet.ts.convex.works:${PORT}`);
+  console.log(`http://100.64.0.9:${PORT}`);
 }
 
 const [command, ...rest] = process.argv.slice(2);
