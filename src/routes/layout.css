@@ -1,8 +1,15 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/cinzel/wght.css";
 @import "@fontsource-variable/inter/wght.css";
 @import "@fontsource-variable/inter-tight/wght.css";
+
+/* Cinzel waits rather than swaps, so a slow connection never shows the titles in the wrong font. */
+@font-face {
+  font-family: "Cinzel Variable";
+  src: url("@fontsource-variable/cinzel/files/cinzel-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 400 900;
+  font-display: block;
+}
 
 @font-face {
   font-family: "Urlaub Grotesk";

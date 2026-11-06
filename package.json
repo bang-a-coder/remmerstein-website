@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "bun scripts/dev.ts",
+    "preview": "bun scripts/dev.ts preview",
     "sync": "bun scripts/dev.ts sync",
     "remote": "bun scripts/dev.ts run",
     "build": "vite build",

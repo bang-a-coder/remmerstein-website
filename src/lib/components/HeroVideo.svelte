@@ -26,7 +26,7 @@
   preload="none"
   aria-hidden="true"
   tabindex="-1"
-  class="absolute inset-0 size-full object-cover transition-opacity duration-1000"
+  class="absolute inset-0 size-full object-cover transition-opacity duration-300"
   class:opacity-0={!playing}
   onplaying={() => (playing = true)}
 >

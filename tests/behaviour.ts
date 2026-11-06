@@ -1,5 +1,5 @@
 // Drives the interactive parts of the site. Run on clozet:
-//   bun run remote "BASE_URL=http://100.64.0.9:4411 bun --bun tests/behaviour.ts"
+//   bun run remote "bun --bun tests/behaviour.ts"
 import { chromium } from "playwright";
 
 const BASE = process.env.BASE_URL ?? "http://100.64.0.9:4410";

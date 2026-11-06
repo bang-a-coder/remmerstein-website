@@ -1,5 +1,5 @@
 // Checks every page across the whole width range. Run on clozet against a production build:
-//   bun run remote "BASE_URL=http://100.64.0.9:4411 bun --bun tests/sweep.ts"
+//   bun run remote "bun --bun tests/sweep.ts"
 import { chromium } from "playwright";
 
 const BASE = process.env.BASE_URL ?? "http://100.64.0.9:4410";

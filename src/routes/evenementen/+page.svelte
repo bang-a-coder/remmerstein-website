@@ -6,6 +6,7 @@
   import Seo from "#lib/components/Seo.svelte";
   import { offers, type Offer } from "#lib/content/events.ts";
 
+  import heroPreview from "#lib/assets/events/hero.tiny.webp?inline";
   import achterhof from "#lib/assets/events/achterhof.jpg?enhanced&w=2000;1200;800;400";
   import bellagio from "#lib/assets/events/bellagio.jpg?enhanced&w=2000;1200;800;400";
   import centraleHal from "#lib/assets/events/centrale-hal.jpg?enhanced&w=2000;1200;800;400";
@@ -107,6 +108,7 @@
 
 <Hero>
   {#snippet media()}
+    <img src={heroPreview} alt="" class="absolute inset-0 size-full scale-110 object-cover blur-xl object-left md:object-center" />
     <enhanced:img
       src="#lib/assets/events/hero.jpg"
       alt="Bezoekers wandelen door de tuin naast het huis"

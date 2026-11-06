@@ -5,6 +5,7 @@
   import Seo from "#lib/components/Seo.svelte";
   import { Button } from "#lib/components/ui/button/index.ts";
 
+  import heroPreview from "#lib/assets/home/house-front.tiny.webp?inline";
   import rijksdienst from "#lib/assets/estate/rijksdienst.svg";
   import garden1 from "#lib/assets/estate/garden-1.jpg?enhanced&w=2000;1200;800;400";
   import garden2 from "#lib/assets/estate/garden-2.jpg?enhanced&w=2000;1200;800;400";
@@ -32,6 +33,7 @@
 
 <Hero>
   {#snippet media()}
+    <img src={heroPreview} alt="" class="absolute inset-0 size-full scale-110 object-cover blur-xl" />
     <enhanced:img
       src="#lib/assets/home/house-front.jpg"
       alt="Het landhuis met rieten dak achter siergrassen en borders"

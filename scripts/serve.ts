@@ -1,9 +1,9 @@
 /// <reference types="bun" />
-// Serves build/ the way a static host will: clean URLs, the real 404 page, compression,
-// long caching for hashed files, and range requests for video.
-//   bun tests/serve.ts
+// The preview server: serves build/ the way a static host will, with clean URLs, the real 404 page,
+// compression, long caching for hashed files, and range requests for video.
+// Runs on clozet. `bun run preview` builds the site and starts this if it isn't running.
 const ROOT = new URL("../build", import.meta.url).pathname;
-const PORT = 4411;
+const PORT = 4410;
 const COMPRESSIBLE = /text|javascript|json|svg|xml/;
 
 async function find(pathname: string) {

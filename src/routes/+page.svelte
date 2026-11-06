@@ -3,6 +3,7 @@
   import HeroVideo from "#lib/components/HeroVideo.svelte";
   import Seo from "#lib/components/Seo.svelte";
   import { Button } from "#lib/components/ui/button/index.ts";
+  import firstFrame from "#lib/assets/home/hero-first-frame.tiny.webp?inline";
   import meetings from "#lib/assets/home/meetings.jpg?enhanced&w=2000;1200;800;400";
   import netherlands from "#lib/assets/home/netherlands-map.svg";
   import photography from "#lib/assets/home/photography.jpg?enhanced&w=2000;1200;800;400";
@@ -40,8 +41,9 @@
 
 <Hero class="px-5 pb-19 md:pb-17">
   {#snippet media()}
+    <img src={firstFrame} alt="" class="absolute inset-0 size-full scale-110 object-cover blur-xl" />
     <enhanced:img
-      src="#lib/assets/home/hero-poster.webp"
+      src="#lib/assets/home/hero-first-frame.jpg"
       alt="Luchtfoto van het landhuis en de tuinen van Remmerstein"
       sizes="100vw"
       fetchpriority="high"

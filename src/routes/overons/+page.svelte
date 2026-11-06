@@ -5,6 +5,7 @@
   import Timeline from "#lib/components/Timeline.svelte";
   import VimeoFilm from "#lib/components/VimeoFilm.svelte";
 
+  import heroPreview from "#lib/assets/history/hero.tiny.webp?inline";
   import achterhof from "#lib/assets/events/achterhof.jpg?enhanced&w=2000;1200;800;400";
   import visitors from "#lib/assets/events/hero.jpg?enhanced&w=2000;1200;800;400";
   import pergola from "#lib/assets/events/pergola.jpg?enhanced&w=2000;1200;800;400";
@@ -53,6 +54,7 @@
 
 <Hero class="px-5 pb-17">
   {#snippet media()}
+    <img src={heroPreview} alt="" class="absolute inset-0 size-full scale-110 object-cover blur-xl object-top" />
     <enhanced:img
       src="#lib/assets/history/hero.png"
       alt="Brandende lantaarn aan de gevel van het huis in de avondschemering"
