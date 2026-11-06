@@ -47,7 +47,7 @@
 <section class="bg-cream px-6.25 py-12.5">
   <Facts inline facts={["18e-eeuwse\noorsprong", "Landhuis\nuit 1912", "Duiventoren\n& sterrenbos"]} />
 
-  <div class="column mt-9.25 space-y-9.25 text-base/6">
+  <div class="column mt-9.25 flex flex-col gap-9.25 text-base/6">
     <p>
       De historische buitenplaats Remmerstein werd gesticht in de achttiende eeuw. De gronden liggen op een uitloper van
       de oostelijke helling van de Utrechtse Heuvelrug. Aan het einde van de 18de eeuw werd het oude huis aan de andere
@@ -170,7 +170,7 @@
 <section class="bg-cream px-6.25 pt-9.25 pb-6.25">
   <h2 class="column text-heading">De Tuin</h2>
 
-  <div class="column mt-9.25 space-y-9.25 text-base/6">
+  <div class="column mt-9.25 flex flex-col gap-9.25 text-base/6">
     <div class="space-y-5">
       <p>
         Martinus Cornelis was bosbouwer, maar ook een groot rozenliefhebber. Hij had onder andere de kwekerij ‘De

@@ -116,7 +116,7 @@
       class="absolute inset-0 size-full object-cover object-left md:object-center"
     />
   {/snippet}
-  <h1 class="text-hero max-md:leading-[1.3]">Evenementen, Huwelijken & Film</h1>
+  <h1 class="text-hero max-md:text-[11.6vw]/[1.3]">Evenementen, Huwelijken & Film</h1>
 </Hero>
 
 <div class="bg-cream px-6.25 pt-6.25 pb-6.25 md:pt-15 md:pb-15">

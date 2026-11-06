@@ -7,8 +7,8 @@
 </script>
 
 <footer class="bg-cream px-5 pt-12.5 pb-12.5">
-  <div class="mx-auto grid max-w-275 items-center gap-8 pb-10 md:grid-cols-3 md:gap-4">
-    <div class="flex flex-col items-center gap-5">
+  <div class="mx-auto grid max-w-275 items-center gap-8 pb-10 lg:grid-cols-3 lg:gap-4">
+    <div class="flex flex-col items-center gap-5 lg:gap-9">
       <a href={PHONE.href} class="flex items-center gap-3.75 font-display text-xl font-medium tracking-normal">
         <PhoneIcon size={22} />
         {PHONE.label}
@@ -38,7 +38,7 @@
     </p>
   </div>
 
-  <p class="mx-auto max-w-275 border-t border-black pt-10 text-center text-[0.88rem]/normal text-ink">
+  <p class="mx-auto max-w-275 border-t border-black/20 pt-10 text-center text-[0.88rem]/normal text-ink">
     © {new Date().getFullYear()} Landgoed Remmerstein B.V. | Oude Veensegrindweg 15, 3911 TA Rhenen | {EMAIL} | KvK 06072155
     | IBAN NL88ABNA0443728968
   </p>

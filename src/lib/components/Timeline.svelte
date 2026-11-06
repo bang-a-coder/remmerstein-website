@@ -27,7 +27,7 @@
         <span class="year font-display text-year font-bold tracking-[-0.5px]">{moment.year}</span>
         <span class="line relative w-0.75 grow overflow-hidden bg-white/5"></span>
       </div>
-      <p class="text pt-4 pb-14 text-timeline tracking-normal md:pt-8 md:pb-24">{moment.text}</p>
+      <p class="text pt-1 pb-28 text-timeline tracking-normal md:pt-8 md:pb-24">{moment.text}</p>
     </li>
   {/each}
 </ol>

@@ -38,7 +38,7 @@
 
 <Seo description="Een huis waar het bos als een warme sjaal in de nek ligt." />
 
-<Hero class="px-5 pb-17">
+<Hero class="px-5 pb-19 md:pb-17">
   {#snippet media()}
     <enhanced:img
       src="#lib/assets/home/hero-poster.webp"
@@ -51,7 +51,7 @@
     <HeroVideo />
   {/snippet}
 
-  <div class="hero-title flex flex-col justify-between gap-16 md:flex-row md:gap-4">
+  <div class="hero-title flex flex-col justify-between gap-24 md:flex-row md:gap-4">
     <h1 class="text-display">Landgoed Remmerstein</h1>
     <p class="text-center font-display text-display tracking-normal whitespace-nowrap">Anno 1912</p>
   </div>
@@ -63,7 +63,7 @@
     alt="Kaart van Nederland met een stip op de ligging van Remmerstein"
     width="861"
     height="1016"
-    class="pointer-events-none absolute top-[-6vw] left-[3vw] w-[127vw] max-w-none md:top-2.5 md:left-2.5 md:w-[52vw]"
+    class="pointer-events-none absolute top-[-21.5vw] left-[3vw] w-[127vw] max-w-none md:top-2.5 md:left-2.5 md:w-[52vw]"
   />
   <div class="relative px-5 pt-[111vw] pb-5 md:ml-[50vw] md:pt-[19.3vw] md:pr-5 md:pl-0">
     <blockquote>

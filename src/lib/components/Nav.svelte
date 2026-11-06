@@ -38,7 +38,7 @@
       ></span>
     </Sheet.Trigger>
 
-    <Sheet.Content side="top" showCloseButton={false} class="top-16 gap-0 border-none px-5 py-5 shadow-none">
+    <Sheet.Content side="top" showCloseButton={false} class="gap-0 border-none px-5 py-5 shadow-none data-[side=top]:top-16">
       <Sheet.Title class="sr-only">Menu</Sheet.Title>
       <nav aria-label="Mobiel menu" class="flex flex-col">
         {#each NAV_LINKS as link (link.href)}

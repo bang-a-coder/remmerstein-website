@@ -8,7 +8,7 @@
   description="Neem contact op met Landgoed Remmerstein voor boekingen, vrijwilligerswerk en meer."
 />
 
-<section class="grid min-h-svh items-center gap-10 bg-forest px-5 py-24 md:grid-cols-2 md:gap-15">
+<section class="grid min-h-svh items-center gap-10 bg-forest px-5 pt-32 pb-38 md:grid-cols-2 md:py-24 md:gap-15">
   <div class="text-center">
     <h1 class="text-contact tracking-[-0.04em] text-white">Neem contact met ons op</h1>
     <p class="mt-6 font-display text-contact tracking-[-0.04em] text-balance text-cream">
