@@ -1,2 +1,162 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/cinzel/wght.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/inter-tight/wght.css";
+
+@font-face {
+  font-family: "Urlaub Grotesk";
+  src: url("/fonts/urlaub-grotesk.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #1b4d3f;
+  --primary-foreground: #ffffff;
+  --secondary: #fffff4;
+  --secondary-foreground: #1b4d3f;
+  --muted: #f3f3e9;
+  --muted-foreground: #666666;
+  --accent: #e6eee9;
+  --accent-foreground: #1b4d3f;
+  --destructive: #b42318;
+  --border: rgb(0 0 0 / 0.08);
+  --input: rgb(0 0 0 / 0.08);
+  --ring: #1b4d3f;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@theme {
+  --font-display: "Cinzel Variable", Georgia, serif;
+  --font-body: "Urlaub Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-menu: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-forest: #1b4d3f;
+  --color-cream: #fffff4;
+  --color-charcoal: #333333;
+  --color-ink: rgb(0 0 0 / 0.8);
+
+  /* Fluid sizes: each runs from its phone value at 390px to its desktop value at 1440px. */
+  --text-display: clamp(2.25rem, min(12.3vw, 2.72rem + 1.143vw), 3.75rem);
+  --text-display--line-height: 1;
+  --text-hero: clamp(2.25rem, min(12.3vw, 2.629rem + 1.524vw), 4rem);
+  --text-hero--line-height: 1;
+  --text-heading: clamp(1.875rem, 9.23vw, 2.25rem);
+  --text-heading--line-height: 1.2;
+  --text-contact: clamp(1.75rem, 1.814rem + 0.762vw, 2.5rem);
+  --text-contact--line-height: 1;
+  --text-year: clamp(2.5rem, 2.629rem + 1.524vw, 4rem);
+  --text-year--line-height: 1.2;
+  --text-timeline: clamp(1.125rem, 0.949rem + 1.029vw, 1.88rem);
+  --text-timeline--line-height: 1.5;
+
+  --spacing-gutter: clamp(1.25rem, 3.5vw, 3.125rem);
+  --container-column: 40.625rem;
+  --container-gallery: 75rem;
+  --container-page: 100rem;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: normal;
+    text-wrap: balance;
+  }
+
+  /* enhanced:img wraps each image in <picture>. Layout classes belong to the image itself. */
+  picture {
+    display: contents;
+  }
+
+  picture source {
+    display: none;
+  }
+
+  /* Urlaub Grotesk has no bold, so bold text falls back to Inter. */
+  strong {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    letter-spacing: normal;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-forest);
+    color: var(--color-cream);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@utility column {
+  @apply mx-auto w-full max-w-column;
+}
+
+/* Keep the nav still while the page underneath crossfades. */
+header[data-site-nav] {
+  view-transition-name: site-nav;
+}
