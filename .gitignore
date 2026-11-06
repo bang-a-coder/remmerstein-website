@@ -1,0 +1,11 @@
+node_modules
+.svelte-kit
+build
+.DS_Store
+.env*
+
+# Encoded video lives on clozet in dev and on Cloudflare in production
+static/media
+
+# Test output
+tests/output
