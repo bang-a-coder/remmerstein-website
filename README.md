@@ -11,6 +11,8 @@ bun run preview          # sync and build. Open http://100.64.0.9:4410
 bun run dev              # Vite with live reload on port 4411, re-syncing on save
 bun run sync             # sync only
 bun run remote <cmd>     # sync, then run <cmd> in the repo on clozet
+bun run login            # sign wrangler on clozet in to Cloudflare, once
+bun run deploy           # sync, build and upload to Cloudflare
 ```
 
 The preview is the real production build, so it shows true loading speed. Use `dev` only for live reload: it generates images on demand and feels much slower than the real site.
@@ -25,6 +27,8 @@ rsync -az nikitas@100.64.0.9:remmerstein/package.json nikitas@100.64.0.9:remmers
 ```
 
 Add shadcn-svelte components the same way, then copy `src/` back before the next sync. Sync deletes anything on clozet that isn't on the Mac.
+
+Wrangler runs on a private Node in `~/remmerstein-dev/node`, because it does not work under Bun.
 
 `typescript` stays on 6.x because SvelteKit 3 needs its JS API, which TypeScript 7 no longer has.
 
@@ -61,8 +65,15 @@ bun run remote "bun --bun tests/compare.ts"     # before and after against the o
 
 `compare.ts --live` refreshes the live screenshots in `tests/output/live`.
 
+## Hosting
+
+Cloudflare Workers on the free plan, configured in `wrangler.jsonc`. Cloudflare serves `build/` as static assets with clean URLs, `404.html` and compression. `static/_headers` caches `_app/immutable/` forever.
+
+Static assets ignore Range requests, and Safari will not play video without them. So `/media/*` runs through `worker/index.ts`, which answers them. That is the only code that runs on Cloudflare.
+
+Cloudflare rejects files over 25 MiB, which is why `scripts/encode-video.sh` encodes the 1080p video at a fixed bitrate. The video files are not in git. They live in `static/media` on clozet, and deploys run there.
+
 ## Before launch
 
-- **Hero video:** the files are made with `scripts/encode-video.sh` and are not in git. Upload `hero-1080.av1.mp4`, `hero-1080.h264.mp4` and `hero-720.h264.mp4` to Cloudflare R2 on a custom domain, then point `MEDIA_URL` in `src/lib/config.ts` at it.
+- **Domain:** add `landgoedremmerstein.nl` to the Cloudflare account and move the nameservers from Argeweb. Copy the Microsoft 365 records (MX, SPF, `MS=` TXT) exactly, and leave Cloudflare Email Routing off, or mail stops. Then add the domain to the Worker as a custom domain.
 - **Contact form:** it currently tells visitors to email instead. Set `ENDPOINT` in `src/lib/contact.ts` once delivery is chosen, and add Turnstile at the same time.
-- **Hosting:** `build/` is a static site. The host needs to serve clean URLs, use `404.html` for unknown pages, compress text files, and cache `_app/immutable/` forever.

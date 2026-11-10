@@ -31,6 +31,6 @@
   onplaying={() => (playing = true)}
 >
   <source src={`${MEDIA_URL}/hero-1080.av1.mp4`} type='video/mp4; codecs="av01.0.08M.08"' />
-  <source src={`${MEDIA_URL}/hero-720.h264.mp4`} type="video/mp4" media="(max-width: 47.99rem)" />
-  <source src={`${MEDIA_URL}/hero-1080.h264.mp4`} type="video/mp4" />
+  <source src={`${MEDIA_URL}/hero-1080.hevc.mp4`} type='video/mp4; codecs="hvc1.1.6.L120.90"' />
+  <source src={`${MEDIA_URL}/hero-720.h264.mp4`} type="video/mp4" />
 </video>

@@ -1,6 +1,6 @@
 export const SITE_URL = "https://landgoedremmerstein.nl";
 
-// Hero video location. Points at Cloudflare once the site is hosted.
+// Hero video files. They ship with the site, through worker/index.ts so Safari can stream them.
 export const MEDIA_URL = "/media";
 
 export const PHONE = { label: "06-13612436", href: "tel:+31613612436" };

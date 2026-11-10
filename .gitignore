@@ -1,10 +1,11 @@
 node_modules
 .svelte-kit
+.wrangler
 build
 .DS_Store
 .env*
 
-# Encoded video lives on clozet in dev and on Cloudflare in production
+# Encoded video lives on clozet only. scripts/encode-video.sh makes it, and deploys upload it from there
 static/media
 
 # Test output

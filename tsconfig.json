@@ -1,6 +1,6 @@
 {
   "extends": "$app/tsconfig",
-  "include": ["src", "tests", "scripts", "*"],
+  "include": ["src", "tests", "scripts", "worker", "*"],
   "exclude": ["src/service-worker"],
   "compilerOptions": {
     "strict": true,
