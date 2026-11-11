@@ -1,0 +1,26 @@
+; DNS for landgoedremmerstein.nl, copied from the Argeweb panel on 2026-11-11.
+; Import into Cloudflare as a BIND file, with "proxy imported records" off: every record here is DNS only.
+;
+; Left out on purpose:
+;   NS            Cloudflare assigns its own
+;   @ A, www      Framer today. The Worker's custom domains create these
+;
+; Mail runs on Microsoft 365. Never turn on Cloudflare Email Routing, it replaces the MX.
+
+$ORIGIN landgoedremmerstein.nl.
+$TTL 3600
+
+@                       IN  MX     10 landgoedremmerstein-nl.mail.protection.outlook.com.
+@                       IN  TXT    "MS=ms46065125"
+@                       IN  TXT    "v=spf1 include:spf.protection.outlook.com ip4:194.165.34.0/24 include:_spf.yourfilter.nl -all"
+autodiscover            IN  CNAME  autodiscover.outlook.com.
+lyncdiscover            IN  CNAME  webdir.online.lync.com.
+sip                     IN  CNAME  sipdir.online.lync.com.
+_sip._tls               IN  SRV    10 1 443 sipdir.online.lync.com.
+_sipfederationtls._tcp  IN  SRV    10 1 5061 sipfed.online.lync.com.
+
+; Argeweb mailing list and the old Plesk hosting package
+list                    IN  MX     10 maillist1.argeweb.nl.
+mail                    IN  A      92.63.174.221
+webmail                 IN  A      92.63.174.221
+ftp                     IN  A      37.97.145.77
