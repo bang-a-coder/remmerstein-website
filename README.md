@@ -65,7 +65,7 @@ bun run remote "bun --bun tests/compare.ts"     # before and after against the o
 
 ## Hosting
 
-Cloudflare Workers on the free plan, static assets only, configured in `wrangler.jsonc`. Live at https://landgoed.remmerstein.workers.dev. Cloudflare serves `build/` with clean URLs, `404.html` and compression. `static/_headers` sets caching.
+Cloudflare Workers on the free plan, static assets only, configured in `wrangler.jsonc`. Live at https://landgoedremmerstein.nl, with https://landgoed.remmerstein.workers.dev as a second address. DNS is on Cloudflare: `dns/landgoedremmerstein.nl.zone` holds the mail and other records, `www` redirects to the main domain with a redirect rule. The domain itself stays registered at Argeweb. Cloudflare serves `build/` with clean URLs, `404.html` and compression. `static/_headers` sets caching.
 
 Two Cloudflare limits shape the hero video. Files over 25 MiB are rejected, and Range requests are ignored, which Safari needs to play a plain video file. So `scripts/encode-video.sh` makes HLS for Safari (small segments it fetches whole) and a fixed-bitrate AV1 file for other browsers. A Worker that sliced ranges itself hit the free plan's 10 ms CPU limit.
 
@@ -83,5 +83,4 @@ Cloudflare sign-ins stay on the Mac, not on clozet.
 
 ## Before launch
 
-- **Domain:** add `landgoedremmerstein.nl` to the Cloudflare account and move the nameservers from Argeweb. Copy the Microsoft 365 records (MX, SPF, `MS=` TXT) exactly, and leave Cloudflare Email Routing off, or mail stops. Then add the domain to the Worker as a custom domain.
 - **Contact form:** it currently tells visitors to email instead. Set `ENDPOINT` in `src/lib/contact.ts` once delivery is chosen, and add Turnstile at the same time.
