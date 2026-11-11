@@ -30,7 +30,8 @@
   class:opacity-0={!playing}
   onplaying={() => (playing = true)}
 >
+  <!-- HLS first: Safari needs Range requests for plain files, and Cloudflare does not answer them. -->
+  <source src={`${MEDIA_URL}/hls/hero.m3u8`} type="application/vnd.apple.mpegurl" />
   <source src={`${MEDIA_URL}/hero-1080.av1.mp4`} type='video/mp4; codecs="av01.0.08M.08"' />
-  <source src={`${MEDIA_URL}/hero-1080.hevc.mp4`} type='video/mp4; codecs="hvc1.1.6.L120.90"' />
   <source src={`${MEDIA_URL}/hero-720.h264.mp4`} type="video/mp4" />
 </video>

@@ -67,11 +67,11 @@ bun run remote "bun --bun tests/compare.ts"     # before and after against the o
 
 ## Hosting
 
-Cloudflare Workers on the free plan, configured in `wrangler.jsonc`. Cloudflare serves `build/` as static assets with clean URLs, `404.html` and compression. `static/_headers` caches `_app/immutable/` forever.
+Cloudflare Workers on the free plan, static assets only, configured in `wrangler.jsonc`. Live at https://landgoed.remmerstein.workers.dev. Cloudflare serves `build/` with clean URLs, `404.html` and compression. `static/_headers` sets caching.
 
-Static assets ignore Range requests, and Safari will not play video without them. So `/media/*` runs through `worker/index.ts`, which answers them. That is the only code that runs on Cloudflare.
+Two Cloudflare limits shape the hero video. Files over 25 MiB are rejected, and Range requests are ignored, which Safari needs to play a plain video file. So `scripts/encode-video.sh` makes HLS for Safari (small segments it fetches whole) and a fixed-bitrate AV1 file for other browsers. A Worker that sliced ranges itself hit the free plan's 10 ms CPU limit.
 
-Cloudflare rejects files over 25 MiB, which is why `scripts/encode-video.sh` encodes the 1080p video at a fixed bitrate. The video files are not in git. They live in `static/media` on clozet, and deploys run there.
+The video files are not in git. They live in `static/media` on clozet, and deploys run there.
 
 ## Before launch
 

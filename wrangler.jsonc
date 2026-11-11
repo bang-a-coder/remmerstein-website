@@ -1,13 +1,10 @@
-// Cloudflare Workers, free plan. `bun run deploy` builds on clozet and uploads build/.
+// Cloudflare Workers, free plan, static assets only. `bun run deploy` builds on clozet and uploads build/.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "remmerstein",
-  "main": "worker/index.ts",
+  "name": "landgoed",
   "compatibility_date": "2026-11-09",
   "assets": {
     "directory": "build",
-    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/media/*"],
   },
 }
