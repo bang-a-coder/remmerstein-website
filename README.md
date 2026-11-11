@@ -11,8 +11,8 @@ bun run preview          # sync and build. Open http://100.64.0.9:4410
 bun run dev              # Vite with live reload on port 4411, re-syncing on save
 bun run sync             # sync only
 bun run remote <cmd>     # sync, then run <cmd> in the repo on clozet
-bun run login            # sign wrangler on clozet in to Cloudflare, once
-bun run deploy           # sync, build and upload to Cloudflare
+bun run pull             # copy clozet's build/ to the Mac
+bun run deploy           # upload build/ to Cloudflare, from wherever you run it
 ```
 
 The preview is the real production build, so it shows true loading speed. Use `dev` only for live reload: it generates images on demand and feels much slower than the real site.
@@ -27,8 +27,6 @@ rsync -az nikitas@100.64.0.9:remmerstein/package.json nikitas@100.64.0.9:remmers
 ```
 
 Add shadcn-svelte components the same way, then copy `src/` back before the next sync. Sync deletes anything on clozet that isn't on the Mac.
-
-Wrangler runs on a private Node in `~/remmerstein-dev/node`, because it does not work under Bun.
 
 `typescript` stays on 6.x because SvelteKit 3 needs its JS API, which TypeScript 7 no longer has.
 
@@ -71,7 +69,17 @@ Cloudflare Workers on the free plan, static assets only, configured in `wrangler
 
 Two Cloudflare limits shape the hero video. Files over 25 MiB are rejected, and Range requests are ignored, which Safari needs to play a plain video file. So `scripts/encode-video.sh` makes HLS for Safari (small segments it fetches whole) and a fixed-bitrate AV1 file for other browsers. A Worker that sliced ranges itself hit the free plan's 10 ms CPU limit.
 
-The video files are not in git. They live in `static/media` on clozet, and deploys run there.
+The video files are not in git. They live in `static/media` on clozet and reach `build/` there.
+
+To deploy from the Mac, sign in once with `bun x wrangler login`, then:
+
+```sh
+bun run preview          # build on clozet
+bun run pull             # copy build/ to the Mac
+bun run deploy
+```
+
+Cloudflare sign-ins stay on the Mac, not on clozet.
 
 ## Before launch
 

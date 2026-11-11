@@ -11,8 +11,8 @@
     "preview": "bun scripts/dev.ts preview",
     "sync": "bun scripts/dev.ts sync",
     "remote": "bun scripts/dev.ts run",
-    "login": "bun scripts/dev.ts login",
-    "deploy": "bun scripts/dev.ts deploy",
+    "pull": "bun scripts/dev.ts pull",
+    "deploy": "bun x wrangler deploy",
     "build": "vite build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
