@@ -6,10 +6,10 @@
   import Seo from "#lib/components/Seo.svelte";
   import { Button } from "#lib/components/ui/button/index.ts";
   import firstFrame from "#lib/assets/home/hero-first-frame.tiny.webp?inline";
-  import meetings from "#lib/assets/home/meetings.jpg?enhanced&w=2000;1200;800;400";
+  import meetings from "#lib/assets/home/meetings.jpg?enhanced&w=2000;1600;1200;900;600;400";
   import netherlands from "#lib/assets/home/netherlands-map.svg";
-  import photography from "#lib/assets/home/photography.jpg?enhanced&w=2000;1200;800;400";
-  import weddings from "#lib/assets/home/weddings.jpg?enhanced&w=2000;1200;800;400";
+  import photography from "#lib/assets/home/photography.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import weddings from "#lib/assets/home/weddings.jpg?enhanced&w=2000;1600;1200;900;600;400";
 
   const events = [
     {

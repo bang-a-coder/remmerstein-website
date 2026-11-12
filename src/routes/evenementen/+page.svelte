@@ -8,18 +8,18 @@
   import { offers, type Offer } from "#lib/content/events.ts";
 
   import heroPreview from "#lib/assets/events/hero.tiny.webp?inline";
-  import achterhof from "#lib/assets/events/achterhof.jpg?enhanced&w=2000;1200;800;400";
-  import bellagio from "#lib/assets/events/bellagio.jpg?enhanced&w=2000;1200;800;400";
-  import centraleHal from "#lib/assets/events/centrale-hal.jpg?enhanced&w=2000;1200;800;400";
-  import diningRoom from "#lib/assets/events/dining-room.jpg?enhanced&w=2000;1200;800;400";
-  import drawingRoom from "#lib/assets/events/drawing-room.jpg?enhanced&w=2000;1200;800;400";
-  import visitors from "#lib/assets/events/hero.jpg?enhanced&w=2000;1200;800;400";
-  import morningRoom from "#lib/assets/events/morning-room.jpg?enhanced&w=2000;1200;800;400";
-  import pergola from "#lib/assets/events/pergola.jpg?enhanced&w=2000;1200;800;400";
-  import tuinkamer from "#lib/assets/events/tuinkamer.jpg?enhanced&w=2000;1200;800;400";
-  import voortuin from "#lib/assets/events/voortuin.jpg?enhanced&w=2000;1200;800;400";
-  import meetings from "#lib/assets/home/meetings.jpg?enhanced&w=2000;1200;800;400";
-  import weddings from "#lib/assets/home/weddings.jpg?enhanced&w=2000;1200;800;400";
+  import achterhof from "#lib/assets/events/achterhof.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import bellagio from "#lib/assets/events/bellagio.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import centraleHal from "#lib/assets/events/centrale-hal.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import diningRoom from "#lib/assets/events/dining-room.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import drawingRoom from "#lib/assets/events/drawing-room.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import visitors from "#lib/assets/events/hero.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import morningRoom from "#lib/assets/events/morning-room.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import pergola from "#lib/assets/events/pergola.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import tuinkamer from "#lib/assets/events/tuinkamer.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import voortuin from "#lib/assets/events/voortuin.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import meetings from "#lib/assets/home/meetings.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import weddings from "#lib/assets/home/weddings.jpg?enhanced&w=2000;1600;1200;900;600;400";
 
   const gallery: Photo[] = [
     { image: drawingRoom, alt: "Gedekte tafel met bloemen in een kamer met staande klok", span: 8 },
@@ -114,7 +114,7 @@
   {#snippet media()}
     <img src={heroPreview} alt="" class="absolute inset-0 size-full scale-110 object-cover blur-xl object-left md:object-center" />
     <enhanced:img
-      src="#lib/assets/events/hero.jpg"
+      src={visitors}
       alt="Bezoekers wandelen door de tuin naast het huis"
       sizes="100vw"
       fetchpriority="high"

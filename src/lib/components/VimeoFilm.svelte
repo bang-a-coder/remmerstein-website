@@ -1,6 +1,6 @@
 <script lang="ts">
   import PlayIcon from "@lucide/svelte/icons/play";
-  import poster from "#lib/assets/history/film-poster.jpg?enhanced&w=2000;1200;800;400";
+  import poster from "#lib/assets/history/film-poster.jpg?enhanced&w=2000;1600;1200;900;600;400";
 
   const VIDEO_ID = "136614160";
   const TITLE = "Filmportret Landgoed Remmerstein";

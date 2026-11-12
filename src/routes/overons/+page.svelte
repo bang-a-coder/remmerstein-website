@@ -6,19 +6,19 @@
   import VimeoFilm from "#lib/components/VimeoFilm.svelte";
 
   import heroPreview from "#lib/assets/history/hero.tiny.webp?inline";
-  import achterhof from "#lib/assets/events/achterhof.jpg?enhanced&w=2000;1200;800;400";
-  import visitors from "#lib/assets/events/hero.jpg?enhanced&w=2000;1200;800;400";
-  import pergola from "#lib/assets/events/pergola.jpg?enhanced&w=2000;1200;800;400";
-  import archive1 from "#lib/assets/history/archive-1.jpg?enhanced&w=2000;1200;800;400";
-  import archive2 from "#lib/assets/history/archive-2.jpg?enhanced&w=2000;1200;800;400";
-  import currentGeneration from "#lib/assets/history/current-generation.jpg?enhanced&w=2000;1200;800;400";
-  import gardenWall from "#lib/assets/history/garden-wall.jpg?enhanced&w=2000;1200;800;400";
-  import louise from "#lib/assets/history/louise.jpg?enhanced&w=2000;1200;800;400";
-  import previousGeneration from "#lib/assets/history/previous-generation.jpg?enhanced&w=2000;1200;800;400";
-  import bosgroep from "#lib/assets/partners/bosgroep.png?enhanced&w=2000;1200;800;400";
-  import ivn from "#lib/assets/partners/ivn.jpg?enhanced&w=2000;1200;800;400";
-  import rhenen from "#lib/assets/partners/rhenen.png?enhanced&w=2000;1200;800;400";
-  import utrecht from "#lib/assets/partners/utrecht.png?enhanced&w=2000;1200;800;400";
+  import achterhof from "#lib/assets/events/achterhof.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import visitors from "#lib/assets/events/hero.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import pergola from "#lib/assets/events/pergola.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import archive1 from "#lib/assets/history/archive-1.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import archive2 from "#lib/assets/history/archive-2.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import currentGeneration from "#lib/assets/history/current-generation.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import gardenWall from "#lib/assets/history/garden-wall.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import louise from "#lib/assets/history/louise.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import previousGeneration from "#lib/assets/history/previous-generation.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import bosgroep from "#lib/assets/partners/bosgroep.png?enhanced&w=2000;1600;1200;900;600;400";
+  import ivn from "#lib/assets/partners/ivn.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import rhenen from "#lib/assets/partners/rhenen.png?enhanced&w=2000;1600;1200;900;600;400";
+  import utrecht from "#lib/assets/partners/utrecht.png?enhanced&w=2000;1600;1200;900;600;400";
 
   const portraits = [
     {

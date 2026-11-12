@@ -1,7 +1,7 @@
 import type { Picture } from "vite-imagetools";
-import openTuindag2025 from "#lib/assets/news/open-tuindag-2025.png?enhanced&w=2000;1200;800;400";
-import openTuindag2026 from "#lib/assets/news/open-tuindag-2026.png?enhanced&w=2000;1200;800;400";
-import tuinVanDeMaand from "#lib/assets/news/tuin-van-de-maand.jpg?enhanced&w=2000;1200;800;400";
+import openTuindag2025 from "#lib/assets/news/open-tuindag-2025.png?enhanced&w=2000;1600;1200;900;600;400";
+import openTuindag2026 from "#lib/assets/news/open-tuindag-2026.png?enhanced&w=2000;1600;1200;900;600;400";
+import tuinVanDeMaand from "#lib/assets/news/tuin-van-de-maand.jpg?enhanced&w=2000;1600;1200;900;600;400";
 
 export type NewsItem = {
   /** ISO date. Add new items at the top of the list. */

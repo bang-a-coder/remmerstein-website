@@ -31,7 +31,7 @@
             {/if}
           </div>
         {/if}
-        <enhanced:img loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "auto"} src={item.image} alt={item.alt} sizes="(min-width: 40rem) 600px, 100vw" class="mt-f21 w-full rounded-image" />
+        <enhanced:img loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "auto"} src={item.image} alt={item.alt} sizes="(min-width: 40rem) 600px, calc(100vw - 5.5rem)" class="mt-f21 w-full rounded-image" />
       </article>
     {/each}
   </div>

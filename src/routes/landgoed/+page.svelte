@@ -7,12 +7,12 @@
 
   import heroPreview from "#lib/assets/home/house-front.tiny.webp?inline";
   import rijksdienst from "#lib/assets/estate/rijksdienst.svg";
-  import garden1 from "#lib/assets/estate/garden-1.jpg?enhanced&w=2000;1200;800;400";
-  import garden2 from "#lib/assets/estate/garden-2.jpg?enhanced&w=2000;1200;800;400";
-  import garden3 from "#lib/assets/estate/garden-3.jpg?enhanced&w=2000;1200;800;400";
-  import garden4 from "#lib/assets/estate/garden-4.jpg?enhanced&w=2000;1200;800;400";
-  import garden5 from "#lib/assets/estate/garden-5.jpg?enhanced&w=2000;1200;800;400";
-  import garden6 from "#lib/assets/estate/garden-6.jpg?enhanced&w=2000;1200;800;400";
+  import garden1 from "#lib/assets/estate/garden-1.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import garden2 from "#lib/assets/estate/garden-2.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import garden3 from "#lib/assets/estate/garden-3.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import garden4 from "#lib/assets/estate/garden-4.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import garden5 from "#lib/assets/estate/garden-5.jpg?enhanced&w=2000;1600;1200;900;600;400";
+  import garden6 from "#lib/assets/estate/garden-6.jpg?enhanced&w=2000;1600;1200;900;600;400";
 
   const REGISTER = "https://monumentenregister.cultureelerfgoed.nl/monumentenregister?tekst=remmerstein";
 
