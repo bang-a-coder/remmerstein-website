@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://landgoedremmerstein.nl/sitemap.xml
+Sitemap: https://www.landgoedremmerstein.nl/sitemap.xml

@@ -1,12 +1,8 @@
-// Cloudflare Workers, free plan, static assets only. `bun run deploy` uploads build/.
+// Cloudflare Pages, free plan. `bun run deploy` uploads build/.
+// www.landgoedremmerstein.nl is a CNAME to landgoedremmerstein.pages.dev, set at Argeweb.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "landgoed",
+  "name": "landgoedremmerstein",
   "compatibility_date": "2026-11-09",
-  "routes": [{ "pattern": "landgoedremmerstein.nl", "custom_domain": true }],
-  "workers_dev": true,
-  "assets": {
-    "directory": "build",
-    "not_found_handling": "404-page",
-  },
+  "pages_build_output_dir": "build",
 }

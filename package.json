@@ -12,7 +12,7 @@
     "sync": "bun scripts/dev.ts sync",
     "remote": "bun scripts/dev.ts run",
     "pull": "bun scripts/dev.ts pull",
-    "deploy": "bun x wrangler deploy",
+    "deploy": "bun x wrangler pages deploy --branch main",
     "build": "vite build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },

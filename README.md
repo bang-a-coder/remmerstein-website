@@ -65,13 +65,18 @@ bun run remote "bun --bun tests/compare.ts"     # before and after against the o
 
 ## Hosting
 
-Cloudflare Workers on the free plan, static assets only, configured in `wrangler.jsonc`. Live at https://landgoedremmerstein.nl, with https://landgoed.remmerstein.workers.dev as a second address. DNS is on Cloudflare: `dns/landgoedremmerstein.nl.zone` holds the mail and other records, `www` redirects to the main domain with a redirect rule. The domain itself stays registered at Argeweb. Cloudflare serves `build/` with clean URLs, `404.html` and compression. `static/_headers` sets caching.
+Cloudflare Pages on the free plan, configured in `wrangler.jsonc`. Live at https://www.landgoedremmerstein.nl, also at https://landgoedremmerstein.pages.dev. Cloudflare serves `build/` with clean URLs, `404.html` and compression. `static/_headers` sets caching.
+
+The domain and its DNS stay at Argeweb, the way Framer had it, so mail and everything else there is untouched. Two records point at the site:
+
+- `www` is a CNAME to `landgoedremmerstein.pages.dev`.
+- The bare domain is an A record to the client's Argeweb hosting (Plesk, `92.63.174.221`). Its `httpdocs/.htaccess` sends every request on to www with a 301, keeping the path. Cloudflare's free plan can't take a bare domain whose DNS is elsewhere, and moving the DNS to Cloudflare is blocked by Argeweb's DNSSEC.
 
 Two Cloudflare limits shape the hero video. Files over 25 MiB are rejected, and Range requests are ignored, which Safari needs to play a plain video file. So `scripts/encode-video.sh` makes HLS for Safari (small segments it fetches whole) and a fixed-bitrate AV1 file for other browsers. A Worker that sliced ranges itself hit the free plan's 10 ms CPU limit.
 
 The video files are not in git. They live in `static/media` on clozet and reach `build/` there.
 
-To deploy from the Mac, sign in once with `bun x wrangler login`, then:
+To deploy from the Mac, signed in to the personal Cloudflare account:
 
 ```sh
 bun run preview          # build on clozet

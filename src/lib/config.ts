@@ -1,4 +1,4 @@
-export const SITE_URL = "https://landgoedremmerstein.nl";
+export const SITE_URL = "https://www.landgoedremmerstein.nl";
 
 // Hero video files. They ship with the site, see scripts/encode-video.sh.
 export const MEDIA_URL = "/media";
