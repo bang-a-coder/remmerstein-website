@@ -26,7 +26,7 @@
       src={photo.image}
       alt={photo.alt}
       sizes="(min-width: 48rem) 66vw, 100vw"
-      class={cn("reveal size-full rounded-image object-cover", SPANS[photo.span], photo.class)}
+      class={cn("size-full rounded-image object-cover", SPANS[photo.span], photo.class)}
     />
   {/each}
 </div>

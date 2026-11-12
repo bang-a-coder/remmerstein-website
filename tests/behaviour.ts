@@ -14,7 +14,7 @@ const check = (name: string, passed: boolean, note?: string) => results.push([na
   const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })).newPage();
   await page.goto(`${BASE}/`, { waitUntil: "load", timeout: 300000 });
   await page.waitForTimeout(800);
-  const trigger = page.getByRole("button", { name: "Menu openen" });
+  const trigger = page.getByRole("button", { name: "Menu", exact: true });
   await trigger.click();
   await page.waitForTimeout(500);
   const links = page.getByRole("navigation", { name: "Mobiel menu" }).getByRole("link");
@@ -29,9 +29,9 @@ const check = (name: string, passed: boolean, note?: string) => results.push([na
   await page.waitForURL("**/nieuws");
   await page.waitForTimeout(450);
   check("following a link goes there and closes the menu", (await links.count()) === 0);
-  await page.getByRole("button", { name: "Menu openen" }).click();
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page.waitForTimeout(400);
-  // A finger tap: while open, the dismiss layer takes the tap on the toggle's position.
+  // A finger tap on the toggle while the menu is open.
   await page.mouse.click(358, 32);
   await page.waitForTimeout(450);
   check("tapping the toggle closes the menu again", (await links.count()) === 0);
@@ -53,10 +53,7 @@ const check = (name: string, passed: boolean, note?: string) => results.push([na
   await page.waitForTimeout(200);
   check("bad email is rejected", await page.getByText("Vul een geldig e-mailadres in.").isVisible());
   await page.getByLabel("Email").fill("test@example.com");
-  await page.locator("#reason").click();
-  await page.waitForTimeout(300);
-  await page.getByRole("option", { name: "Huwelijk" }).click();
-  await page.waitForTimeout(300);
+  await page.locator("#reason").selectOption("Huwelijk");
   await page.getByLabel("Bericht").fill("Een testbericht");
   await page.screenshot({ path: `${OUT}/form-filled.png` });
   await page.getByRole("button", { name: "Verstuur" }).click();
@@ -119,7 +116,7 @@ const check = (name: string, passed: boolean, note?: string) => results.push([na
   await page.goto(`${BASE}/overons`, { waitUntil: "load", timeout: 300000 });
   await page.waitForTimeout(1500);
   check("Vimeo stays unloaded until the film is clicked", vimeoBefore.length === 0, vimeoBefore[0]);
-  await page.getByRole("button", { name: /Film afspelen/ }).click();
+  await page.getByRole("link", { name: /Film afspelen/ }).click();
   await page.waitForTimeout(2500);
   check("clicking loads the player", (await page.locator('iframe[src*="player.vimeo.com"]').count()) === 1);
   await page.screenshot({ path: `${OUT}/film-clicked.png` });

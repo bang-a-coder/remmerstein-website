@@ -10,5 +10,5 @@
   <span class="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-377 ease-gold group-hover:bg-[length:100%_1px]">
     {@render children()}
   </span>
-  <ArrowRightIcon size={16} class="transition-transform duration-377 ease-gold group-hover:translate-x-1" />
+  <ArrowRightIcon size={16} />
 </a>

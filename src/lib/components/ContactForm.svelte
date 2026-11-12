@@ -2,7 +2,7 @@
   import { Button } from "#lib/components/ui/button/index.ts";
   import { Input } from "#lib/components/ui/input/index.ts";
   import { Label } from "#lib/components/ui/label/index.ts";
-  import * as Select from "#lib/components/ui/select/index.ts";
+  import { NativeSelect, NativeSelectOption } from "#lib/components/ui/native-select/index.ts";
   import { Textarea } from "#lib/components/ui/textarea/index.ts";
   import { EMAIL } from "#lib/config.ts";
   import { contactIsConnected, sendContactMessage } from "#lib/contact.ts";
@@ -106,21 +106,20 @@
 
     <div class="flex flex-col gap-f8">
       <Label for="reason" class={labelClass}>Reden</Label>
-      <Select.Root type="single" bind:value={reason}>
-        <Select.Trigger
-          id="reason"
-          aria-invalid={!!errors.reason}
-          aria-describedby={errors.reason ? "reason-error" : undefined}
-          class={`${fieldClass} w-full data-[size=default]:h-11 ${reason ? "" : "text-[#66726b]"}`}
-        >
-          {reason || "Selecteer"}
-        </Select.Trigger>
-        <Select.Content class="font-ui tracking-normal">
-          {#each REASONS as option (option)}
-            <Select.Item value={option} label={option}>{option}</Select.Item>
-          {/each}
-        </Select.Content>
-      </Select.Root>
+      <!-- The phone's own picker: instant, and the best fit for five choices. -->
+      <NativeSelect
+        id="reason"
+        bind:value={reason}
+        aria-invalid={!!errors.reason}
+        aria-describedby={errors.reason ? "reason-error" : undefined}
+        class="w-full"
+        selectClass={`${fieldClass} pr-10 text-base md:text-sm ${reason ? "" : "text-[#66726b]"}`}
+      >
+        <NativeSelectOption value="" disabled>Selecteer</NativeSelectOption>
+        {#each REASONS as option (option)}
+          <NativeSelectOption value={option}>{option}</NativeSelectOption>
+        {/each}
+      </NativeSelect>
       {@render error("reason")}
     </div>
 

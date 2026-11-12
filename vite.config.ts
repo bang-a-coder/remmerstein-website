@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  plugins: [tailwindcss(), enhancedImages(), sveltekit({ adapter: adapter({ fallback: "404.html" }), inlineStyleThreshold: 100_000 })],
+  plugins: [tailwindcss(), enhancedImages(), sveltekit({ adapter: adapter(), inlineStyleThreshold: 100_000 })],
   server: {
     allowedHosts: ["clozet"],
     watch: { ignored: ["**/tests/output/**"] },

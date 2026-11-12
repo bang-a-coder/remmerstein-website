@@ -55,7 +55,7 @@
       }
 
       .text {
-        animation: rise linear both;
+        animation: appear linear both;
         animation-timeline: --moment;
         animation-range: entry 0 entry 7rem;
       }
@@ -80,10 +80,9 @@
     }
   }
 
-  @keyframes rise {
+  @keyframes appear {
     from {
       opacity: 0;
-      transform: translateY(2rem);
     }
   }
 

@@ -32,7 +32,8 @@
             class="group block size-full"
             onclick={(event) => {
               event.preventDefault();
-              mapOpen = true;
+              // Let the tap show first, then build the map in the next frame.
+              requestAnimationFrame(() => setTimeout(() => (mapOpen = true)));
             }}
           >
             <enhanced:img

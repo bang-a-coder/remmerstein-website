@@ -82,7 +82,7 @@
       src="#lib/assets/estate/etching.jpg"
       alt="Oude ets van Het Huis Remmerstein"
       sizes="(min-width: 40rem) 620px, 100vw"
-      class="reveal w-full rounded-image shadow-card"
+      class="w-full rounded-image shadow-card"
     />
 
     <p>
@@ -96,7 +96,7 @@
       src="#lib/assets/estate/medallion.jpg"
       alt="Ronde sepiatekening van Rhenen gezien vanaf de rivier"
       sizes="(min-width: 40rem) 400px, 80vw"
-      class="reveal mx-auto w-full max-w-89 rounded-full shadow-card"
+      class="mx-auto w-full max-w-89 rounded-full shadow-card"
     />
 
     <p>
@@ -110,13 +110,13 @@
       src="#lib/assets/estate/tower.jpg"
       alt="Ronde bakstenen toren aan het einde van een houten brug over het water"
       sizes="(min-width: 40rem) 620px, 100vw"
-      class="reveal aspect-[1/1.272] w-full rounded-image object-cover shadow-card"
+      class="aspect-[1/1.272] w-full rounded-image object-cover shadow-card"
     />
   </div>
 </section>
 
 <section class="bg-forest px-gutter py-section">
-  <div class="reveal mx-auto max-w-gallery rounded-card bg-cream p-f21 text-ink shadow-card md:p-f55">
+  <div class="mx-auto max-w-gallery rounded-card bg-cream p-f21 text-ink shadow-card md:p-f55">
     <div class="grid items-center gap-f34 lg:grid-golden-reverse lg:gap-f55">
       <div>
         <img src={rijksdienst} alt="Rijksdienst voor het Cultureel Erfgoed" width="300" height="119" class="mx-auto w-full max-w-75 mix-blend-multiply lg:mx-0" />
@@ -199,7 +199,7 @@
       src="#lib/assets/estate/tersteeg.jpg"
       alt="Zwart-witfoto van tuinarchitect D.F. Tersteeg aan zijn bureau"
       sizes="(min-width: 40rem) 620px, 100vw"
-      class="reveal aspect-[1.618] w-full rounded-image object-cover shadow-card"
+      class="aspect-[1.618] w-full rounded-image object-cover shadow-card"
     />
 
     <div class="space-y-f21">
@@ -222,7 +222,7 @@
       src="#lib/assets/estate/border-plan.jpg"
       alt="Beplantingsplan van de eerste border rechts langs de pergola"
       sizes="(min-width: 40rem) 620px, 100vw"
-      class="reveal w-full rounded-image shadow-card"
+      class="w-full rounded-image shadow-card"
     />
 
     <div class="space-y-f21">

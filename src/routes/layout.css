@@ -231,31 +231,17 @@
   }
 }
 
-/* Content rises into place over the first 144px of scroll. Without support it is simply there. */
-@utility reveal {
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0 entry 9rem;
-    }
-  }
+/* Pages crossfade into each other, with no JavaScript. The nav stays still. */
+@view-transition {
+  navigation: auto;
 }
 
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(1.3125rem);
-  }
-}
-
-/* Keep the nav still while the page underneath crossfades. */
 header[data-site-nav] {
   view-transition-name: site-nav;
 }
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 233ms;
+  animation-duration: 150ms;
   animation-timing-function: var(--ease-gold);
 }

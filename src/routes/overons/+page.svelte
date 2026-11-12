@@ -91,7 +91,7 @@
 
   <ul class="mx-auto my-f55 flex max-w-225 flex-col items-center gap-f34 md:flex-row md:items-start md:justify-between">
     {#each portraits as portrait (portrait.caption)}
-      <li class="reveal w-55 text-center">
+      <li class="w-55 text-center">
         <enhanced:img loading="lazy" src={portrait.image} alt={portrait.alt} sizes="220px" class="mx-auto size-55 rounded-full object-cover shadow-card" />
         <p class="mt-f13 text-fine text-ink-soft">{portrait.caption}</p>
       </li>
@@ -114,7 +114,7 @@
 
 <section class="bg-forest px-gutter py-section text-center text-cream">
   <h2 class="text-heading">Toekomst Visie</h2>
-  <p class="reveal mx-auto mt-f21 max-w-column text-lead text-balance text-cream/85">
+  <p class="mx-auto mt-f21 max-w-column text-lead text-balance text-cream/85">
     Als beheerders van het landgoed hebben wij één duidelijk doel. Het landgoed in goede staat na laten aan de volgende
     generaties.
   </p>

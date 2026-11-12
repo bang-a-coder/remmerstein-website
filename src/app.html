@@ -3,9 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Chrome loads the next page as soon as a link is touched or hovered, so it opens instantly. -->
+    <script type="speculationrules">
+      { "prerender": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+    </script>
+    <script type="module" src="/site.js"></script>
     %sveltekit.head%
   </head>
-  <body data-sveltekit-preload-data="hover">
+  <!-- Every page is a plain page load. Only /contact runs Svelte in the browser, for its form. -->
+  <body data-sveltekit-reload>
     <div style="display: contents">%sveltekit.body%</div>
   </body>
 </html>
