@@ -1,6 +1,6 @@
 # Landgoed Remmerstein
 
-Website for [landgoedremmerstein.nl](https://landgoedremmerstein.nl/). SvelteKit on Bun with TypeScript, Tailwind and shadcn-svelte. Every page is prerendered to static HTML.
+Website for [landgoedremmerstein.nl](https://landgoedremmerstein.nl/). SvelteKit on Bun with TypeScript, Tailwind and shadcn-svelte. Every page is prerendered to static HTML, and only `/contact` runs Svelte in the browser, for its form. The other pages load just `static/site.js` (hero video, film embed). The phone menu is a native popover, page changes are CSS view transitions, and Chrome prerenders the next page via speculation rules in `src/app.html`.
 
 ## Development
 
