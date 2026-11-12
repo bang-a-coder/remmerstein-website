@@ -14,7 +14,7 @@
   <div class="mx-auto mt-f55 flex max-w-column flex-col gap-f21">
     {#each news as item, index (item.date)}
       <article class="reveal rounded-card bg-cream p-f21 text-ink shadow-card md:p-f34">
-        <time datetime={item.date} class="block eyebrow text-brass">
+        <time datetime={item.date} class="block label text-brass">
           {dateFormat.format(new Date(item.date))}
         </time>
         <h2 class="mt-f5 text-title">{item.title}</h2>

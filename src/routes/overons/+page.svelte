@@ -113,8 +113,8 @@
 </section>
 
 <section class="bg-forest px-gutter py-section text-center text-cream">
-  <h2 class="eyebrow text-brass-light">Toekomst Visie</h2>
-  <p class="reveal mx-auto mt-f21 max-w-column font-display text-subhead text-balance">
+  <h2 class="text-heading">Toekomst Visie</h2>
+  <p class="reveal mx-auto mt-f21 max-w-column text-lead text-balance text-cream/85">
     Als beheerders van het landgoed hebben wij één duidelijk doel. Het landgoed in goede staat na laten aan de volgende
     generaties.
   </p>
@@ -126,7 +126,7 @@
 </section>
 
 <section class="bg-cream px-gutter py-section">
-  <h2 class="text-center eyebrow text-brass">Onze Partners</h2>
+  <h2 class="text-center text-subhead">Onze Partners</h2>
   <ul class="mx-auto mt-f34 grid max-w-gallery grid-cols-2 items-center gap-x-f34 gap-y-f21 md:grid-cols-4">
     {#each partners as partner (partner.alt)}
       <li>

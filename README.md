@@ -40,7 +40,7 @@ Everything is defined in `src/routes/layout.css`. Use the tokens rather than one
 - **Colour:** 60-30-10. Cream carries the page, forest the weight, brass the detail. Use `brass` on light backgrounds and `brass-light` on dark ones, which both pass AA.
 - **Shape:** `rounded-card` (13px) outside, `rounded-image` (8px) inside, `shadow-card` for depth, and hairlines at `forest/13` rather than solid lines.
 - **Motion:** `ease-gold` with durations of 233, 377 or 610ms. Add `reveal` to rise content in on scroll. It needs no JS, and it respects reduced motion.
-- **Details:** `eyebrow` for small tracked labels, `dropcap` to open a long read.
+- **Details:** `label` for small sentence-case labels above titles (no all-caps, no wide tracking), `dropcap` to open a long read.
 
 New custom tokens must also be added to `src/lib/utils.ts`. Otherwise `tailwind-merge` treats a size like `text-fine` as a colour and silently removes the real colour class next to it.
 

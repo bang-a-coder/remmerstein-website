@@ -79,7 +79,7 @@
         <p class="-indent-[0.42em] font-display text-heading [hanging-punctuation:first]">
           “Een huis waar het bos als een warme sjaal in de nek ligt”
         </p>
-        <footer class="mt-f21 eyebrow text-brass">Louisa Amelia van Hoytema</footer>
+        <footer class="mt-f21 label text-brass">– Louisa Amelia van Hoytema</footer>
       </blockquote>
       <p class="mt-f34 max-w-column text-lead text-ink-soft">
         Remmerstein is een landgoed dat al generaties in beheer is door dezelfde familie. Het is prachtig gelegen in het
@@ -141,7 +141,7 @@
           </span>
           <span class="flex items-end justify-between gap-f13 p-f21">
             <span>
-              <span class="block eyebrow text-brass">{event.label}</span>
+              <span class="block label text-brass">{event.label}</span>
               <span class="mt-f5 block font-display text-title">{event.title}</span>
             </span>
             <ArrowRightIcon size={21} class="mb-1 shrink-0 text-forest transition-transform duration-377 ease-gold group-hover:translate-x-1" />
@@ -155,7 +155,7 @@
     <div class="mt-f34 grid gap-f13 md:gap-f21 lg:grid-golden">
       <article class="reveal grid overflow-hidden rounded-card bg-cream text-ink shadow-card md:grid-cols-2">
         <div class="p-f21 md:p-f34">
-          <p class="eyebrow text-brass">Hout te koop</p>
+          <p class="label text-brass">Hout te koop</p>
           <h3 class="mt-f5 font-display text-title">Uit de bossen van Landgoed Remmerstein</h3>
           <p class="mt-f21 text-ink-soft">
             Minimaal <strong>1m<sup>3</sup></strong><br />
@@ -175,10 +175,10 @@
         class="reveal group flex flex-col justify-between gap-f34 rounded-card bg-cream p-f21 text-ink shadow-card transition-transform duration-377 ease-gold hover:-translate-y-1 md:p-f34"
       >
         <span>
-          <span class="block eyebrow text-brass">Aanvraag op maat</span>
+          <span class="block label text-brass">Aanvraag op maat</span>
           <span class="mt-f5 block font-display text-title">Laat ons weten wat u zich voorstelt</span>
         </span>
-        <span class="flex items-center gap-f8 eyebrow text-forest">
+        <span class="flex items-center gap-f8 label text-forest">
           Contact
           <ArrowRightIcon size={16} class="transition-transform duration-377 ease-gold group-hover:translate-x-1" />
         </span>
@@ -194,7 +194,7 @@
     <dl class="reveal mx-auto mt-f55 grid max-w-gallery divide-forest/13 text-center max-md:divide-y md:grid-cols-3 md:divide-x">
       {#each stats as stat (stat.label)}
         <div class="flex flex-col-reverse gap-f8 py-f21 md:px-f34 md:py-0">
-          <dt class="eyebrow text-brass">{stat.label}</dt>
+          <dt class="label text-brass">{stat.label}</dt>
           <dd class="font-display text-display">{stat.value}</dd>
         </div>
       {/each}
