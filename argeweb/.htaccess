@@ -1,0 +1,6 @@
+# The site lives on Cloudflare at www. This server only sends the bare domain there,
+# and runs contact.php for the form.
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{REQUEST_URI} !^/contact\.php$
+RewriteRule ^ https://www.landgoedremmerstein.nl%{REQUEST_URI} [R=301,L]

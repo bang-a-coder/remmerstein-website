@@ -56,12 +56,25 @@ const check = (name: string, passed: boolean, note?: string) => results.push([na
   await page.locator("#reason").selectOption("Huwelijk");
   await page.getByLabel("Bericht").fill("Een testbericht");
   await page.screenshot({ path: `${OUT}/form-filled.png` });
+
+  // The real endpoint mails the client, so the test answers in its place.
+  let sent = new URLSearchParams();
+  let answer = 500;
+  await page.route("**/contact.php", async (route) => {
+    sent = new URLSearchParams(route.request().postData() ?? "");
+    await route.fulfill({ status: answer, headers: { "Access-Control-Allow-Origin": "*" }, body: "{}" });
+  });
   await page.getByRole("button", { name: "Verstuur" }).click();
   await page.waitForTimeout(300);
-  const note = page.getByRole("alert");
-  check("unconnected form says so honestly", ((await note.textContent()) ?? "").includes("verstuurt nog geen berichten"));
+  check("a failed send offers the email address", ((await page.getByRole("alert").textContent()) ?? "").includes("niet gelukt"));
   check("no false success message", (await page.getByText("Bedankt voor uw bericht").count()) === 0);
-  await page.screenshot({ path: `${OUT}/form-unconnected.png` });
+  await page.screenshot({ path: `${OUT}/form-failed.png` });
+  answer = 200;
+  await page.getByRole("button", { name: "Verstuur" }).click();
+  await page.waitForTimeout(300);
+  check("the form posts every field", sent.get("email") === "test@example.com" && sent.get("reason") === "Huwelijk" && sent.get("message") === "Een testbericht");
+  check("a sent message thanks the visitor", await page.getByText("Bedankt voor uw bericht").isVisible());
+  await page.screenshot({ path: `${OUT}/form-sent.png` });
   await page.context().close();
 }
 

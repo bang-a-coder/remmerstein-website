@@ -5,7 +5,7 @@
   import { NativeSelect, NativeSelectOption } from "#lib/components/ui/native-select/index.ts";
   import { Textarea } from "#lib/components/ui/textarea/index.ts";
   import { EMAIL } from "#lib/config.ts";
-  import { contactIsConnected, sendContactMessage } from "#lib/contact.ts";
+  import { sendContactMessage } from "#lib/contact.ts";
 
   const REASONS = ["Meeting & Evenementen", "Huwelijk", "Film & Fotografie", "Vrijwilligerswerk", "Anders"];
 
@@ -20,7 +20,7 @@
   let honeypot = $state("");
 
   let errors = $state<Partial<Record<"name" | "email" | "reason" | "message", string>>>({});
-  let status = $state<"idle" | "sending" | "sent" | "failed" | "unconnected">("idle");
+  let status = $state<"idle" | "sending" | "sent" | "failed">("idle");
 
   function validate() {
     const found: typeof errors = {};
@@ -44,11 +44,6 @@
     // Bots fill in the hidden field. They get the normal thank-you and nothing is sent.
     if (honeypot) {
       status = "sent";
-      return;
-    }
-
-    if (!contactIsConnected) {
-      status = "unconnected";
       return;
     }
 
@@ -146,10 +141,10 @@
       {status === "sending" ? "Versturen..." : "Verstuur"}
     </Button>
 
-    {#if status === "failed" || status === "unconnected"}
+    {#if status === "failed"}
       <p role="alert" class="rounded-image bg-accent p-f13 text-forest">
-        {status === "failed" ? "Het versturen is niet gelukt." : "Dit formulier verstuurt nog geen berichten."} Mail ons
-        gerust op <a href={`mailto:${EMAIL}`} class="underline underline-offset-2">{EMAIL}</a>.
+        Het versturen is niet gelukt. Mail ons gerust op
+        <a href={`mailto:${EMAIL}`} class="underline underline-offset-2">{EMAIL}</a>.
       </p>
     {/if}
   </form>

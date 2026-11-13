@@ -72,6 +72,8 @@ The domain and its DNS stay at Argeweb, the way Framer had it, so mail and every
 - `www` is a CNAME to `landgoedremmerstein.pages.dev`.
 - The bare domain is an A record to the client's Argeweb hosting (Plesk, `92.63.174.221`). Its `httpdocs/.htaccess` sends every request on to www with a 301, keeping the path. Cloudflare's free plan can't take a bare domain whose DNS is elsewhere, and moving the DNS to Cloudflare is blocked by Argeweb's DNSSEC.
 
+The contact form posts to `https://landgoedremmerstein.nl/contact.php` on that same hosting, which mails each message to info@landgoedremmerstein.nl. Both files live in `argeweb/` and are uploaded to `httpdocs` through Plesk's File Manager. Plesk's mail service for the domain is set to "Disabled for incoming mail", so the mail goes out through Argeweb's relay (which the domain's SPF covers) to Outlook, rather than to the unused Plesk mailboxes.
+
 Two Cloudflare limits shape the hero video. Files over 25 MiB are rejected, and Range requests are ignored, which Safari needs to play a plain video file. So `scripts/encode-video.sh` makes HLS for Safari (small segments it fetches whole) and a fixed-bitrate AV1 file for other browsers. A Worker that sliced ranges itself hit the free plan's 10 ms CPU limit.
 
 The video files are not in git. They live in `static/media` on clozet and reach `build/` there.
@@ -85,7 +87,3 @@ bun run deploy
 ```
 
 Cloudflare sign-ins stay on the Mac, not on clozet.
-
-## Before launch
-
-- **Contact form:** it currently tells visitors to email instead. Set `ENDPOINT` in `src/lib/contact.ts` once delivery is chosen, and add Turnstile at the same time.
