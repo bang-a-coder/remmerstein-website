@@ -5,4 +5,6 @@
   "name": "landgoedremmerstein",
   "compatibility_date": "2026-11-09",
   "pages_build_output_dir": "build",
+  // Every contact form message, kept in case mailing it fails. See functions/api/contact.ts.
+  "kv_namespaces": [{ "binding": "SUBMISSIONS", "id": "d81d1d50b5a2492fa662225211882e65" }],
 }

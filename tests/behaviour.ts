@@ -57,12 +57,12 @@ const check = (name: string, passed: boolean, note?: string) => results.push([na
   await page.getByLabel("Bericht").fill("Een testbericht");
   await page.screenshot({ path: `${OUT}/form-filled.png` });
 
-  // The real endpoint mails the client, so the test answers in its place.
+  // The real endpoint saves and mails the message, so the test answers in its place.
   let sent = new URLSearchParams();
   let answer = 500;
-  await page.route("**/contact.php", async (route) => {
+  await page.route("**/api/contact", async (route) => {
     sent = new URLSearchParams(route.request().postData() ?? "");
-    await route.fulfill({ status: answer, headers: { "Access-Control-Allow-Origin": "*" }, body: "{}" });
+    await route.fulfill({ status: answer });
   });
   await page.getByRole("button", { name: "Verstuur" }).click();
   await page.waitForTimeout(300);
